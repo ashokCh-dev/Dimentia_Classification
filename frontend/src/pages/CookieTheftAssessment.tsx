@@ -5,7 +5,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { MayaAvatar } from "@/components/MayaAvatar";
 import { useToast } from "@/hooks/use-toast";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import axios from "axios";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
 // Cookie Theft Picture component
@@ -49,6 +51,9 @@ interface CookieTheftAssessmentProps {
 export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ onComplete, isSequential = false }) => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [searchParams] = useSearchParams();
+  // When opened from the Patients page, the analysis is saved to this patient's record.
+  const patientId = searchParams.get("patient");
   
   // State management
   const [phase, setPhase] = useState<"instructions" | "assessment" | "results">("instructions");
@@ -59,6 +64,7 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
   const [duration, setDuration] = useState<number>(0);
   const [analysisResult, setAnalysisResult] = useState<any>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   
   // Refs
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -221,6 +227,35 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
 
     setIsSubmitting(true);
 
+    if (patientId) {
+      try {
+        const { data: result } = await axios.post('/nlp/analyze', {
+          text: transcript.trim(),
+          patient_id: patientId,
+          assessment_id: null,
+        });
+        setAnalysisResult({
+          analysis_id: result.analysis_id,
+          prediction: result.prediction,
+          confidence: result.confidence,
+          risk_level: result.risk_level,
+          clinical_interpretation: result.clinical_interpretation,
+          linguistic_features: result.linguistic_features,
+        });
+        setPhase("results");
+        showToast("Analysis Saved", `Analysis ${result.analysis_id} was saved to patient ${patientId}.`);
+      } catch (error: any) {
+        const message = error?.response
+          ? error.response.data?.detail || `Server error (${error.response.status})`
+          : "Network error: unable to reach the server.";
+        setSubmitError(typeof message === "string" ? message : "Analysis failed.");
+        showToast("Analysis Failed", typeof message === "string" ? message : "Analysis failed.", "destructive");
+      } finally {
+        setIsSubmitting(false);
+      }
+      return;
+    }
+
     try {
       // Call the backend NLP analysis API (using demo endpoint for now)
       const response = await fetch('http://localhost:8000/nlp/demo', {
@@ -366,6 +401,7 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
           <div className="flex justify-center">
             <Button 
               onClick={() => setPhase("assessment")}
+              data-testid="begin-assessment"
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
             >
               Begin Assessment
@@ -453,7 +489,23 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
                 )}
               </div>
 
-              {transcript && (
+              {!isRecording && (
+                <div className="space-y-2">
+                  <label htmlFor="typed-description" className="text-sm font-medium">
+                    Or type the description:
+                  </label>
+                  <Textarea
+                    id="typed-description"
+                    data-testid="typed-description"
+                    value={transcript}
+                    onChange={(e) => { setTranscript(e.target.value); setSubmitError(null); }}
+                    rows={5}
+                    placeholder="Describe everything you see happening in the picture..."
+                  />
+                </div>
+              )}
+
+              {transcript && isRecording && (
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium">Live Transcript:</h4>
                   <div className="bg-gray-50 rounded-lg p-3 max-h-32 overflow-y-auto">
@@ -468,6 +520,9 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
             <Card>
               <CardContent className="pt-6">
                 <div className="space-y-4">
+                  {submitError && (
+                    <p className="text-sm text-red-600" data-testid="analysis-error">{submitError}</p>
+                  )}
                   <div className="flex gap-2">
                     <Button
                       onClick={resetAssessment}
@@ -480,6 +535,7 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
                     <Button
                       onClick={submitForAnalysis}
                       disabled={isSubmitting}
+                      data-testid="submit-analysis"
                       className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
                     >
                       {isSubmitting ? (
@@ -545,7 +601,7 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
                   <div className="text-sm text-gray-600">Words Used</div>
                 </div>
                 <div className="text-center p-4 bg-purple-50 rounded-lg">
-                  <div className="text-2xl font-bold text-purple-600">
+                  <div className="text-2xl font-bold text-purple-600" data-testid="result-risk-level">
                     {analysisResult.risk_level}
                   </div>
                   <div className="text-sm text-gray-600">Risk Level</div>
@@ -605,6 +661,9 @@ export const CookieTheftAssessment: React.FC<CookieTheftAssessmentProps> = ({ on
             
             <div className="text-center">
               <h1 className="text-xl font-semibold">Cookie Theft Picture Assessment</h1>
+              {patientId && (
+                <Badge variant="outline" data-testid="assessment-patient">Patient {patientId}</Badge>
+              )}
               <p className="text-sm text-gray-600">Neuropsychological Language Evaluation</p>
             </div>
             

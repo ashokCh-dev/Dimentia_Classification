@@ -1,0 +1,2396 @@
+<testsuites id="" name="" tests="208" failures="42" skipped="0" errors="0" time="641.801433">
+<testsuite name="assessment.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="11" failures="0" skipped="0" time="12.76" errors="0">
+<testcase name="Cookie Theft assessment workflow › ASM-01 analysis is saved to the selected patient" classname="assessment.spec.ts" time="1.357">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-02 saved analysis appears in the patient history" classname="assessment.spec.ts" time="1.439">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-03 demo mode (no patient) shows a result but writes nothing" classname="assessment.spec.ts" time="1.21">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-04 description shorter than the server minimum is rejected cleanly" classname="assessment.spec.ts" time="1.121">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Complete Assessment Battery&quot; opens and starts" classname="assessment.spec.ts" time="1.049">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Memory Recall Test&quot; opens and starts" classname="assessment.spec.ts" time="1.024">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Cookie Theft Picture&quot; opens and starts" classname="assessment.spec.ts" time="1.03">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Verbal Fluency Test&quot; opens and starts" classname="assessment.spec.ts" time="1.013">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Trail Making Test&quot; opens and starts" classname="assessment.spec.ts" time="1.194">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Stroop Color Test&quot; opens and starts" classname="assessment.spec.ts" time="1.12">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-06 Start Over clears the typed description" classname="assessment.spec.ts" time="1.203">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="10" failures="4" skipped="0" time="56.912" errors="0">
+<testcase name="Authentication › AUTH-01 register with valid data creates a hashed user row" classname="auth.spec.ts" time="1.732">
+</testcase>
+<testcase name="Authentication › AUTH-02 duplicate username is rejected" classname="auth.spec.ts" time="1.306">
+</testcase>
+<testcase name="Authentication › AUTH-03 duplicate email is rejected" classname="auth.spec.ts" time="1.268">
+</testcase>
+<testcase name="Authentication › AUTH-04 login with valid credentials stores a working token" classname="auth.spec.ts" time="1.202">
+</testcase>
+<testcase name="Authentication › AUTH-05 wrong password shows an error and stores no token" classname="auth.spec.ts" time="11.077">
+<failure message="auth.spec.ts:52:7 AUTH-05 wrong password shows an error and stores no token" type="FAILURE">
+<![CDATA[  [chromium] › auth.spec.ts:52:7 › Authentication › AUTH-05 wrong password shows an error and stores no token 
+
+    Error: Timed out 10000ms waiting for expect(locator).toContainText(expected)
+
+    Locator: getByRole('alert')
+    Expected string: "Invalid username or password"
+    Received: <element(s) not found>
+    Call log:
+      - expect.toContainText with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      54 |     await loginPage.goto();
+      55 |     await loginPage.login(user.username, 'WrongPass9');
+    > 56 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+         |                                   ^
+      57 |     await page.waitForTimeout(1500); // message must not disappear (e.g. via a full page reload)
+      58 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+      59 |     await expect(page).toHaveURL(/\/login$/);
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:56:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-06 unknown user gets the same generic error" classname="auth.spec.ts" time="10.74">
+<failure message="auth.spec.ts:63:7 AUTH-06 unknown user gets the same generic error" type="FAILURE">
+<![CDATA[  [chromium] › auth.spec.ts:63:7 › Authentication › AUTH-06 unknown user gets the same generic error 
+
+    Error: Timed out 10000ms waiting for expect(locator).toContainText(expected)
+
+    Locator: getByRole('alert')
+    Expected string: "Invalid username or password"
+    Received: <element(s) not found>
+    Call log:
+      - expect.toContainText with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      64 |     await loginPage.goto();
+      65 |     await loginPage.login(uniqueName('ghost'), 'Whatever123');
+    > 66 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+         |                                   ^
+      67 |     await expect(page).toHaveURL(/\/login$/);
+      68 |   });
+      69 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:66:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-07 logout clears the session and protects routes again" classname="auth.spec.ts" time="1.495">
+</testcase>
+<testcase name="Authentication › AUTH-08 session survives a page reload" classname="auth.spec.ts" time="0.992">
+</testcase>
+<testcase name="Authentication › AUTH-09 after login the user returns to the page they requested" classname="auth.spec.ts" time="13.05">
+<failure message="auth.spec.ts:87:7 AUTH-09 after login the user returns to the page they requested" type="FAILURE">
+<![CDATA[  [chromium] › auth.spec.ts:87:7 › Authentication › AUTH-09 after login the user returns to the page they requested 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveURL(expected)
+
+    Locator: locator(':root')
+    Expected pattern: /\/patients$/
+    Received string:  "http://localhost:5173/dashboard"
+    Call log:
+      - expect.toHaveURL with timeout 10000ms
+      - waiting for locator(':root')
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5173/dashboard"
+
+
+      91 |     await loginPage.login(user.username, user.password);
+      92 |     await page.waitForTimeout(2000);
+    > 93 |     await expect(page).toHaveURL(/\/patients$/);
+         |                        ^
+      94 |   });
+      95 |
+      96 |   test('AUTH-10 navigating right after login is not overridden by a stale redirect', async ({ page, api, loginPage, dashboard }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:93:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-10 navigating right after login is not overridden by a stale redirect" classname="auth.spec.ts" time="14.05">
+<failure message="auth.spec.ts:96:7 AUTH-10 navigating right after login is not overridden by a stale redirect" type="FAILURE">
+<![CDATA[  [chromium] › auth.spec.ts:96:7 › Authentication › AUTH-10 navigating right after login is not overridden by a stale redirect 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveURL(expected)
+
+    Locator: locator(':root')
+    Expected pattern: /\/patients$/
+    Received string:  "http://localhost:5173/dashboard"
+    Call log:
+      - expect.toHaveURL with timeout 10000ms
+      - waiting for locator(':root')
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5173/dashboard"
+
+
+      102 |     await expect(page).toHaveURL(/\/patients$/);
+      103 |     await page.waitForTimeout(2500);
+    > 104 |     await expect(page).toHaveURL(/\/patients$/);
+          |                        ^
+      105 |   });
+      106 | });
+      107 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:104:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="bypass.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="16" failures="8" skipped="0" time="19.503" errors="0">
+<testcase name="Bypass testing – registration › BYP-01 server rejects password shorter than 8 chars" classname="bypass.spec.ts" time="0.963">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-02 server rejects password without complexity" classname="bypass.spec.ts" time="1.102">
+<failure message="bypass.spec.ts:31:9 BYP-02 server rejects password without complexity" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:31:9 › Bypass testing – registration › BYP-02 server rejects password without complexity 
+
+    Error: server accepted tampered payload {"password":"password"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      38 |         registerPage.submit.click(),
+      39 |       ]);
+    > 40 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      41 |       await expect(registerPage.alert).toContainText('Please check your input');
+      42 |       const username = (patch.username as string) ?? u.username;
+      43 |       expect(await db.userByUsername(username)).toBeUndefined();
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:40:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – registration › BYP-03 server rejects username with HTML characters" classname="bypass.spec.ts" time="1.008">
+<failure message="bypass.spec.ts:31:9 BYP-03 server rejects username with HTML characters" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:31:9 › Bypass testing – registration › BYP-03 server rejects username with HTML characters 
+
+    Error: server accepted tampered payload {"username":"<b>evil</b>"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 400
+
+      38 |         registerPage.submit.click(),
+      39 |       ]);
+    > 40 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      41 |       await expect(registerPage.alert).toContainText('Please check your input');
+      42 |       const username = (patch.username as string) ?? u.username;
+      43 |       expect(await db.userByUsername(username)).toBeUndefined();
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:40:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – registration › BYP-04 server rejects malformed email" classname="bypass.spec.ts" time="0.947">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-05 server rejects role outside the dropdown" classname="bypass.spec.ts" time="0.888">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-06 self-registration must not grant the admin role" classname="bypass.spec.ts" time="1.824">
+<failure message="bypass.spec.ts:47:7 BYP-06 self-registration must not grant the admin role" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:47:7 › Bypass testing – registration › BYP-06 self-registration must not grant the admin role 
+
+    Error: anonymous visitor became an administrator
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "admin"
+
+      51 |     await page.waitForTimeout(1000);
+      52 |     const row = await db.userByUsername(u.username);
+    > 53 |     expect(row?.role ?? 'not created', 'anonymous visitor became an administrator').not.toBe('admin');
+         |                                                                                         ^
+      54 |   });
+      55 | });
+      56 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:53:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-07 server rejects blank (whitespace) first name" classname="bypass.spec.ts" time="1.345">
+<failure message="bypass.spec.ts:67:9 BYP-07 server rejects blank (whitespace) first name" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-07 server rejects blank (whitespace) first name 
+
+    Error: server accepted tampered payload {"first_name":"   "}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-08 server rejects date of birth in the future" classname="bypass.spec.ts" time="1.424">
+<failure message="bypass.spec.ts:67:9 BYP-08 server rejects date of birth in the future" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-08 server rejects date of birth in the future 
+
+    Error: server accepted tampered payload {"date_of_birth":"2099-01-01T00:00:00"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-09 server rejects gender outside the dropdown" classname="bypass.spec.ts" time="1.292">
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-10 server rejects non-numeric phone number" classname="bypass.spec.ts" time="1.306">
+<failure message="bypass.spec.ts:67:9 BYP-10 server rejects non-numeric phone number" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-10 server rejects non-numeric phone number 
+
+    Error: server accepted tampered payload {"phone":"call me maybe"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-11 server rejects first name longer than 50 chars" classname="bypass.spec.ts" time="1.36">
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-12 injected doctor_id is ignored; owner comes from the token" classname="bypass.spec.ts" time="1.95">
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-13 cannot edit another doctor&apos;s patient by ID" classname="bypass.spec.ts" time="1.221">
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-14 cannot attach an analysis to another doctor&apos;s patient" classname="bypass.spec.ts" time="1.245">
+<failure message="bypass.spec.ts:108:7 BYP-14 cannot attach an analysis to another doctor&apos;s patient" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:108:7 › Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-14 cannot attach an analysis to another doctor's patient 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      114 |       data: { text: SAMPLE_DESCRIPTION, patient_id: theirs.patient_id },
+      115 |     });
+    > 116 |     expect(res.status()).toBe(404);
+          |                          ^
+      117 |     expect(await db.analysesOfPatient(theirs.id)).toHaveLength(0);
+      118 |   });
+      119 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:116:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-15 analysis for a nonexistent patient returns 404, not a server error" classname="bypass.spec.ts" time="0.927">
+<failure message="bypass.spec.ts:120:7 BYP-15 analysis for a nonexistent patient returns 404, not a server error" type="FAILURE">
+<![CDATA[  [chromium] › bypass.spec.ts:120:7 › Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-15 analysis for a nonexistent patient returns 404, not a server error 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      124 |       data: { text: SAMPLE_DESCRIPTION, patient_id: 'P99999' },
+      125 |     });
+    > 126 |     expect(res.status()).toBe(404);
+          |                          ^
+      127 |   });
+      128 |
+      129 |   test('BYP-16 SQL-injection style username is handled safely', async ({ page, loginPage }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:126:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-16 SQL-injection style username is handled safely" classname="bypass.spec.ts" time="0.701">
+</testcase>
+</testsuite>
+<testsuite name="cognitive-tests.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="15" failures="4" skipped="0" time="54.152" errors="0">
+<testcase name="Memory Recall test › MEM-01 full run scores immediate, counting and delayed recall" classname="cognitive-tests.spec.ts" time="1.589">
+</testcase>
+<testcase name="Memory Recall test › MEM-02 skipping every task shows &quot;Skipped&quot;" classname="cognitive-tests.spec.ts" time="1.282">
+</testcase>
+<testcase name="Memory Recall test › MEM-03 Redo clears a recorded answer" classname="cognitive-tests.spec.ts" time="1.259">
+</testcase>
+<testcase name="Memory Recall test › MEM-04 browser without speech support gets a clear message" classname="cognitive-tests.spec.ts" time="1.205">
+</testcase>
+<testcase name="Verbal Fluency test › VF-01 full run counts unique words per round and the total" classname="cognitive-tests.spec.ts" time="1.951">
+</testcase>
+<testcase name="Verbal Fluency test › VF-02 letter round only counts words that start with that letter" classname="cognitive-tests.spec.ts" time="11.609">
+<failure message="cognitive-tests.spec.ts:122:7 VF-02 letter round only counts words that start with that letter" type="FAILURE">
+<![CDATA[  [chromium] › cognitive-tests.spec.ts:122:7 › Verbal Fluency test › VF-02 letter round only counts words that start with that letter 
+
+    Error: words not starting with F were counted as valid
+
+    Timed out 10000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: getByText('Letter F', { exact: true }).locator('..').locator('div.text-lg')
+    Expected string: "2 words"
+    Received string: "4 words"
+    Call log:
+      - words not starting with F were counted as valid with timeout 10000ms
+      - waiting for getByText('Letter F', { exact: true }).locator('..').locator('div.text-lg')
+        14 × locator resolved to <div class="text-lg font-bold text-blue-600">4 words</div>
+           - unexpected value "4 words"
+
+
+      130 |     await vfRound(page, null);
+      131 |     await vfRound(page, null);
+    > 132 |     await expect(vfCount(page, 'Letter F'), 'words not starting with F were counted as valid').toHaveText('2 words');
+          |                                                                                                ^
+      133 |   });
+      134 |
+      135 |   test('VF-03 browser without speech support gets a clear message', async ({ authedPage: page }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:132:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Verbal Fluency test › VF-03 browser without speech support gets a clear message" classname="cognitive-tests.spec.ts" time="1.177">
+</testcase>
+<testcase name="Trail Making test › TMT-01 completing Part A and Part B in order" classname="cognitive-tests.spec.ts" time="1.939">
+</testcase>
+<testcase name="Trail Making test › TMT-02 a wrong circle counts as an error" classname="cognitive-tests.spec.ts" time="1.397">
+</testcase>
+<testcase name="Trail Making test › TMT-03 clicking before pressing Start is refused" classname="cognitive-tests.spec.ts" time="1.109">
+</testcase>
+<testcase name="Stroop Color test › STR-01 all answers correct gives 100 % accuracy" classname="cognitive-tests.spec.ts" time="9.627">
+</testcase>
+<testcase name="Stroop Color test › STR-02 wrong answers are counted, including the very last trial" classname="cognitive-tests.spec.ts" time="19.967">
+<failure message="cognitive-tests.spec.ts:240:7 STR-02 wrong answers are counted, including the very last trial" type="FAILURE">
+<![CDATA[  [chromium] › cognitive-tests.spec.ts:240:7 › Stroop Color test › STR-02 wrong answers are counted, including the very last trial 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: getByText('Incongruent Condition (Hard)', { exact: true }).locator('..').locator('div.flex').filter({ hasText: 'Errors' }).locator('span').last()
+    Expected string: "1"
+    Received string: "0"
+    Call log:
+      - expect.toHaveText with timeout 10000ms
+      - waiting for getByText('Incongruent Condition (Hard)', { exact: true }).locator('..').locator('div.flex').filter({ hasText: 'Errors' }).locator('span').last()
+        14 × locator resolved to <span class="font-semibold">0</span>
+           - unexpected value "0"
+
+
+      250 |     await expect(stroopStat(page, 'Congruent Condition (Easy)', 'Errors')).toHaveText('2');
+      251 |     await expect(stroopStat(page, 'Congruent Condition (Easy)', 'Accuracy')).toHaveText('90.0%');
+    > 252 |     await expect(stroopStat(page, 'Incongruent Condition (Hard)', 'Errors')).toHaveText('1');
+          |                                                                              ^
+      253 |     await expect(stroopStat(page, 'Incongruent Condition (Hard)', 'Accuracy')).toHaveText('95.0%');
+      254 |   });
+      255 | });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:252:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-01 battery completes and the composite score matches its parts" classname="cognitive-tests.spec.ts" time="0.018">
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-02 Cookie Theft description contributes to the composite score" classname="cognitive-tests.spec.ts" time="0.009">
+<failure message="cognitive-tests.spec.ts:341:7 CMP-02 Cookie Theft description contributes to the composite score" type="FAILURE">
+<![CDATA[  [chromium] › cognitive-tests.spec.ts:341:7 › Complete Assessment Battery › CMP-02 Cookie Theft description contributes to the composite score 
+
+    Error: a full, detailed description scored 0 information units
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      341 |   test('CMP-02 Cookie Theft description contributes to the composite score', async () => {
+      342 |     const cookie = stored.individualScores.find((s: any) => s.testId === 'cookieTheft');
+    > 343 |     expect(cookie.rawScore, 'a full, detailed description scored 0 information units').toBeGreaterThan(0);
+          |                                                                                        ^
+      344 |   });
+      345 |
+      346 |   test('CMP-03 perfect memory recall is not rated below average', async () => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:343:88
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-03 perfect memory recall is not rated below average" classname="cognitive-tests.spec.ts" time="0.014">
+<failure message="cognitive-tests.spec.ts:346:7 CMP-03 perfect memory recall is not rated below average" type="FAILURE">
+<![CDATA[  [chromium] › cognitive-tests.spec.ts:346:7 › Complete Assessment Battery › CMP-03 perfect memory recall is not rated below average 
+
+    Error: recalling all 10 words still produced a below-average z-score
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -0.8928571428571429
+
+      347 |     const memory = stored.individualScores.find((s: any) => s.testId === 'memory');
+      348 |     expect(memory.rawScore).toBe(10);
+    > 349 |     expect(memory.zScore, 'recalling all 10 words still produced a below-average z-score').toBeGreaterThanOrEqual(0);
+          |                                                                                            ^
+      350 |   });
+      351 | });
+      352 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:349:92
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="network.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="11" failures="2" skipped="0" time="30.423" errors="0">
+<testcase name="Network failures › NET-01 login while the API is unreachable" classname="network.spec.ts" time="1.053">
+</testcase>
+<testcase name="Network failures › NET-02 registration while the API is unreachable" classname="network.spec.ts" time="0.934">
+</testcase>
+<testcase name="Network failures › NET-03 patient list fails to load, then recovers with Retry" classname="network.spec.ts" time="1.075">
+</testcase>
+<testcase name="Network failures › NET-04 save fails on network error; retry creates exactly one record" classname="network.spec.ts" time="1.644">
+</testcase>
+<testcase name="Network failures › NET-05 server error (500) on save is reported" classname="network.spec.ts" time="1.174">
+</testcase>
+<testcase name="Network failures › NET-06 edit fails on network error; DB keeps old values" classname="network.spec.ts" time="1.296">
+</testcase>
+<testcase name="Network failures › NET-07 analysis (patient mode) fails cleanly on network error" classname="network.spec.ts" time="1.197">
+</testcase>
+<testcase name="Network failures › NET-08 analysis (demo mode) must not show fabricated results when offline" classname="network.spec.ts" time="12.759">
+<failure message="network.spec.ts:85:7 NET-08 analysis (demo mode) must not show fabricated results when offline" type="FAILURE">
+<![CDATA[  [chromium] › network.spec.ts:85:7 › Network failures › NET-08 analysis (demo mode) must not show fabricated results when offline 
+
+    Error: a risk level was shown although the analysis server was unreachable
+
+    Timed out 10000ms waiting for expect(locator).toHaveCount(expected)
+
+    Locator: getByTestId('result-risk-level')
+    Expected: 0
+    Received: 1
+    Call log:
+      - a risk level was shown although the analysis server was unreachable with timeout 10000ms
+      - waiting for getByTestId('result-risk-level')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      88 |     await cookieTheft.describeAndSubmit(SAMPLE_DESCRIPTION);
+      89 |     await page.waitForTimeout(1500);
+    > 90 |     await expect(cookieTheft.riskLevel, 'a risk level was shown although the analysis server was unreachable').toHaveCount(0);
+         |                                                                                                                ^
+      91 |   });
+      92 |
+      93 |   test('NET-09 offline browser: save fails, then succeeds back online', async ({ authedPage: page, context, patientsPage, user, db }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/network.spec.ts:90:112
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › NET-09 offline browser: save fails, then succeeds back online" classname="network.spec.ts" time="1.821">
+</testcase>
+<testcase name="Network failures › NET-10 slow network: Save is disabled while pending, so only one record is created" classname="network.spec.ts" time="5.2">
+</testcase>
+<testcase name="Network failures › NET-11 temporary 503 from /auth/me on reload does not silently log the user out" classname="network.spec.ts" time="2.27">
+<failure message="network.spec.ts:123:7 NET-11 temporary 503 from /auth/me on reload does not silently log the user out" type="FAILURE">
+<![CDATA[  [chromium] › network.spec.ts:123:7 › Network failures › NET-11 temporary 503 from /auth/me on reload does not silently log the user out 
+
+    Error: session was wiped because of a temporary server error
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      127 |     await page.waitForTimeout(1000);
+      128 |     const token = await page.evaluate(() => localStorage.getItem('authToken'));
+    > 129 |     expect(token, 'session was wiped because of a temporary server error').not.toBeNull();
+          |                                                                                ^
+      130 |   });
+      131 | });
+      132 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/network.spec.ts:129:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="patients.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="9" failures="0" skipped="0" time="16.122" errors="0">
+<testcase name="Patient records (DB updates) › PAT-01 add a patient with required fields" classname="patients.spec.ts" time="1.749">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-02 add a patient with every field" classname="patients.spec.ts" time="1.557">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-03 edit a patient updates the DB" classname="patients.spec.ts" time="1.642">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-04 cancelling an edit changes nothing" classname="patients.spec.ts" time="1.371">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-05 clearing an optional field stores NULL" classname="patients.spec.ts" time="1.652">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-06 patients persist across logout and login" classname="patients.spec.ts" time="4.316">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-07 a doctor cannot see another doctor&apos;s patients" classname="patients.spec.ts" time="1.345">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-08 empty state for a new doctor" classname="patients.spec.ts" time="0.956">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-09 HTML in a name is rendered as text, not executed" classname="patients.spec.ts" time="1.534">
+</testcase>
+</testsuite>
+<testsuite name="session.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="17" failures="3" skipped="0" time="27.868" errors="0">
+<testcase name="Session-data testing › SES-01 no session → /dashboard redirects to login" classname="session.spec.ts" time="0.408">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /patients redirects to login" classname="session.spec.ts" time="0.429">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/memory redirects to login" classname="session.spec.ts" time="0.411">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/cookie-theft redirects to login" classname="session.spec.ts" time="0.429">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/verbal-fluency redirects to login" classname="session.spec.ts" time="0.437">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/trail-making redirects to login" classname="session.spec.ts" time="0.436">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/stroop-color redirects to login" classname="session.spec.ts" time="0.436">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/comprehensive redirects to login" classname="session.spec.ts" time="0.429">
+</testcase>
+<testcase name="Session-data testing › SES-02 garbage token is rejected and storage is cleared" classname="session.spec.ts" time="1.04">
+</testcase>
+<testcase name="Session-data testing › SES-03 unsigned alg=none token for another user is rejected" classname="session.spec.ts" time="1.402">
+</testcase>
+<testcase name="Session-data testing › SES-04 token signed with the wrong secret is rejected" classname="session.spec.ts" time="1.012">
+</testcase>
+<testcase name="Session-data testing › SES-05 expired token is rejected" classname="session.spec.ts" time="1.116">
+</testcase>
+<testcase name="Session-data testing › SES-06 the secret published in the repo must not allow account takeover" classname="session.spec.ts" time="12.216">
+<failure message="session.spec.ts:59:7 SES-06 the secret published in the repo must not allow account takeover" type="FAILURE">
+<![CDATA[  [chromium] › session.spec.ts:59:7 › Session-data testing › SES-06 the secret published in the repo must not allow account takeover 
+
+    Error: forged token exposed the victim's patient records
+
+    Timed out 10000ms waiting for expect(locator).toHaveCount(expected)
+
+    Locator: getByText('Secret Record')
+    Expected: 0
+    Received: 1
+    Call log:
+      - forged token exposed the victim's patient records with timeout 10000ms
+      - waiting for getByText('Secret Record')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      65 |     await page.goto('/patients');
+      66 |     await page.waitForTimeout(1000);
+    > 67 |     await expect(page.getByText('Secret Record'), 'forged token exposed the victim\'s patient records').toHaveCount(0);
+         |                                                                                                         ^
+      68 |   });
+      69 |
+      70 |   test('SES-07 tampered userData is overridden by the server profile', async ({ page, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:67:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-07 tampered userData is overridden by the server profile" classname="session.spec.ts" time="1.192">
+</testcase>
+<testcase name="Session-data testing › SES-08 logout in one tab ends the session in other tabs" classname="session.spec.ts" time="3.488">
+<failure message="session.spec.ts:79:7 SES-08 logout in one tab ends the session in other tabs" type="FAILURE">
+<![CDATA[  [chromium] › session.spec.ts:79:7 › Session-data testing › SES-08 logout in one tab ends the session in other tabs 
+
+    Error: record created after the user logged out
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"address": null, "created_at": 2026-11-30T09:52:15.174Z, "date_of_birth": 1950-01-01T00:00:00.000Z, "doctor_id": 373, "dominant_hand": "Right", "education_level": null, "email": null, "emergency_contact_name": null, "emergency_contact_phone": null, "first_name": "After", "gender": "Male", "id": 120, "is_active": true, "last_name": "Logout", "medical_history": null, "notes": null, "occupation": null, "patient_id": "P120", "phone": null, "updated_at": 2026-11-30T09:52:15.174Z}]
+
+      90 |     await tabB.addPatient({ first_name: 'After', last_name: 'Logout', date_of_birth: '1950-01-01', gender: 'Male' });
+      91 |     await tabA.waitForTimeout(1500);
+    > 92 |     expect(await db.patientsOfDoctor(user.id), 'record created after the user logged out').toHaveLength(0);
+         |                                                                                            ^
+      93 |   });
+      94 |
+      95 |   test('SES-09 token is rejected after logout (server-side revocation)', async ({ authedPage: page, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:92:92
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/video-1.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/video-1.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-09 token is rejected after logout (server-side revocation)" classname="session.spec.ts" time="1.444">
+<failure message="session.spec.ts:95:7 SES-09 token is rejected after logout (server-side revocation)" type="FAILURE">
+<![CDATA[  [chromium] › session.spec.ts:95:7 › Session-data testing › SES-09 token is rejected after logout (server-side revocation) 
+
+    Error: old token still works after logout
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+       98 |     await expect(page).toHaveURL(/\/login$/);
+       99 |     const res = await page.request.get(`${API_URL}/patients`, { headers: { Authorization: `Bearer ${user.token}` } });
+    > 100 |     expect(res.status(), 'old token still works after logout').toBe(401);
+          |                                                                ^
+      101 |   });
+      102 |
+      103 |   test('SES-10 swapping in another user\'s token switches identity and data', async ({ page, api, patientsPage, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:100:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--chromium/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-10 swapping in another user&apos;s token switches identity and data" classname="session.spec.ts" time="1.543">
+</testcase>
+</testsuite>
+<testsuite name="validation.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="13" failures="0" skipped="0" time="12.02" errors="0">
+<testcase name="Client-side form validation – Register/Login › VAL-01 register with all fields empty shows required errors and sends nothing" classname="validation.spec.ts" time="0.478">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-02 username length boundary (2 rejected, 3 accepted)" classname="validation.spec.ts" time="0.96">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-03 username with illegal characters" classname="validation.spec.ts" time="0.912">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-04 invalid email format" classname="validation.spec.ts" time="0.951">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-05 password length boundary (7 rejected, 8 accepted)" classname="validation.spec.ts" time="1.043">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-06 password without uppercase is rejected" classname="validation.spec.ts" time="0.913">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-07 password confirmation mismatch" classname="validation.spec.ts" time="0.902">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-08 login with empty fields sends nothing" classname="validation.spec.ts" time="0.481">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-13 a field error clears when the user types" classname="validation.spec.ts" time="0.503">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-09 required patient fields" classname="validation.spec.ts" time="1.292">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-10 date of birth in the future" classname="validation.spec.ts" time="1.215">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-11 invalid email and phone" classname="validation.spec.ts" time="1.211">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-12 name input is limited to 50 characters" classname="validation.spec.ts" time="1.159">
+</testcase>
+</testsuite>
+<testsuite name="workflow.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="chromium" tests="2" failures="0" skipped="0" time="12.945" errors="0">
+<testcase name="End-to-end critical workflows › E2E-01 clinician lifecycle: register → patient → edit → assess → history → re-login" classname="workflow.spec.ts" time="10.306">
+</testcase>
+<testcase name="End-to-end critical workflows › E2E-02 two clinicians working at the same time stay isolated" classname="workflow.spec.ts" time="2.639">
+</testcase>
+</testsuite>
+<testsuite name="assessment.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="11" failures="0" skipped="0" time="18.84" errors="0">
+<testcase name="Cookie Theft assessment workflow › ASM-01 analysis is saved to the selected patient" classname="assessment.spec.ts" time="2.855">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-02 saved analysis appears in the patient history" classname="assessment.spec.ts" time="2.114">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-03 demo mode (no patient) shows a result but writes nothing" classname="assessment.spec.ts" time="1.594">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-04 description shorter than the server minimum is rejected cleanly" classname="assessment.spec.ts" time="1.63">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Complete Assessment Battery&quot; opens and starts" classname="assessment.spec.ts" time="1.551">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Memory Recall Test&quot; opens and starts" classname="assessment.spec.ts" time="1.496">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Cookie Theft Picture&quot; opens and starts" classname="assessment.spec.ts" time="1.618">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Verbal Fluency Test&quot; opens and starts" classname="assessment.spec.ts" time="1.483">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Trail Making Test&quot; opens and starts" classname="assessment.spec.ts" time="1.444">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-05 dashboard card &quot;Stroop Color Test&quot; opens and starts" classname="assessment.spec.ts" time="1.492">
+</testcase>
+<testcase name="Cookie Theft assessment workflow › ASM-06 Start Over clears the typed description" classname="assessment.spec.ts" time="1.563">
+</testcase>
+</testsuite>
+<testsuite name="auth.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="10" failures="4" skipped="0" time="62.486" errors="0">
+<testcase name="Authentication › AUTH-01 register with valid data creates a hashed user row" classname="auth.spec.ts" time="2.21">
+</testcase>
+<testcase name="Authentication › AUTH-02 duplicate username is rejected" classname="auth.spec.ts" time="1.721">
+</testcase>
+<testcase name="Authentication › AUTH-03 duplicate email is rejected" classname="auth.spec.ts" time="1.75">
+</testcase>
+<testcase name="Authentication › AUTH-04 login with valid credentials stores a working token" classname="auth.spec.ts" time="1.535">
+</testcase>
+<testcase name="Authentication › AUTH-05 wrong password shows an error and stores no token" classname="auth.spec.ts" time="11.18">
+<failure message="auth.spec.ts:52:7 AUTH-05 wrong password shows an error and stores no token" type="FAILURE">
+<![CDATA[  [firefox] › auth.spec.ts:52:7 › Authentication › AUTH-05 wrong password shows an error and stores no token 
+
+    Error: Timed out 10000ms waiting for expect(locator).toContainText(expected)
+
+    Locator: getByRole('alert')
+    Expected string: "Invalid username or password"
+    Received: <element(s) not found>
+    Call log:
+      - expect.toContainText with timeout 10000ms
+      - waiting for getByRole('alert')
+
+
+      54 |     await loginPage.goto();
+      55 |     await loginPage.login(user.username, 'WrongPass9');
+    > 56 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+         |                                   ^
+      57 |     await page.waitForTimeout(1500); // message must not disappear (e.g. via a full page reload)
+      58 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+      59 |     await expect(page).toHaveURL(/\/login$/);
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:56:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-a2d11-n-error-and-stores-no-token-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-06 unknown user gets the same generic error" classname="auth.spec.ts" time="11.483">
+<failure message="auth.spec.ts:63:7 AUTH-06 unknown user gets the same generic error" type="FAILURE">
+<![CDATA[  [firefox] › auth.spec.ts:63:7 › Authentication › AUTH-06 unknown user gets the same generic error 
+
+    Error: Timed out 10000ms waiting for expect(locator).toContainText(expected)
+
+    Locator: getByRole('alert')
+    Expected string: "Invalid username or password"
+    Received: <element(s) not found>
+    Call log:
+      - expect.toContainText with timeout 10000ms
+      - waiting for getByRole('alert')
+        - waiting for navigation to finish...
+        - navigated to "http://localhost:5173/login"
+
+
+      64 |     await loginPage.goto();
+      65 |     await loginPage.login(uniqueName('ghost'), 'Whatever123');
+    > 66 |     await expect(loginPage.alert).toContainText('Invalid username or password');
+         |                                   ^
+      67 |     await expect(page).toHaveURL(/\/login$/);
+      68 |   });
+      69 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:66:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-9fc99-gets-the-same-generic-error-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-07 logout clears the session and protects routes again" classname="auth.spec.ts" time="2.691">
+</testcase>
+<testcase name="Authentication › AUTH-08 session survives a page reload" classname="auth.spec.ts" time="1.792">
+</testcase>
+<testcase name="Authentication › AUTH-09 after login the user returns to the page they requested" classname="auth.spec.ts" time="13.344">
+<failure message="auth.spec.ts:87:7 AUTH-09 after login the user returns to the page they requested" type="FAILURE">
+<![CDATA[  [firefox] › auth.spec.ts:87:7 › Authentication › AUTH-09 after login the user returns to the page they requested 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveURL(expected)
+
+    Locator: locator(':root')
+    Expected pattern: /\/patients$/
+    Received string:  "http://localhost:5173/dashboard"
+    Call log:
+      - expect.toHaveURL with timeout 10000ms
+      - waiting for locator(':root')
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5173/dashboard"
+
+
+      91 |     await loginPage.login(user.username, user.password);
+      92 |     await page.waitForTimeout(2000);
+    > 93 |     await expect(page).toHaveURL(/\/patients$/);
+         |                        ^
+      94 |   });
+      95 |
+      96 |   test('AUTH-10 navigating right after login is not overridden by a stale redirect', async ({ page, api, loginPage, dashboard }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:93:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-0-054c6--to-the-page-they-requested-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Authentication › AUTH-10 navigating right after login is not overridden by a stale redirect" classname="auth.spec.ts" time="14.78">
+<failure message="auth.spec.ts:96:7 AUTH-10 navigating right after login is not overridden by a stale redirect" type="FAILURE">
+<![CDATA[  [firefox] › auth.spec.ts:96:7 › Authentication › AUTH-10 navigating right after login is not overridden by a stale redirect 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveURL(expected)
+
+    Locator: locator(':root')
+    Expected pattern: /\/patients$/
+    Received string:  "http://localhost:5173/dashboard"
+    Call log:
+      - expect.toHaveURL with timeout 10000ms
+      - waiting for locator(':root')
+        14 × locator resolved to <html lang="en">…</html>
+           - unexpected value "http://localhost:5173/dashboard"
+
+
+      102 |     await expect(page).toHaveURL(/\/patients$/);
+      103 |     await page.waitForTimeout(2500);
+    > 104 |     await expect(page).toHaveURL(/\/patients$/);
+          |                        ^
+      105 |   });
+      106 | });
+      107 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/auth.spec.ts:104:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/auth-Authentication-AUTH-1-7855d-rridden-by-a-stale-redirect-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="bypass.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="16" failures="8" skipped="0" time="29.732" errors="0">
+<testcase name="Bypass testing – registration › BYP-01 server rejects password shorter than 8 chars" classname="bypass.spec.ts" time="2.206">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-02 server rejects password without complexity" classname="bypass.spec.ts" time="1.514">
+<failure message="bypass.spec.ts:31:9 BYP-02 server rejects password without complexity" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:31:9 › Bypass testing – registration › BYP-02 server rejects password without complexity 
+
+    Error: server accepted tampered payload {"password":"password"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      38 |         registerPage.submit.click(),
+      39 |       ]);
+    > 40 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      41 |       await expect(registerPage.alert).toContainText('Please check your input');
+      42 |       const username = (patch.username as string) ?? u.username;
+      43 |       expect(await db.userByUsername(username)).toBeUndefined();
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:40:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-55dc2-password-without-complexity-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – registration › BYP-03 server rejects username with HTML characters" classname="bypass.spec.ts" time="1.978">
+<failure message="bypass.spec.ts:31:9 BYP-03 server rejects username with HTML characters" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:31:9 › Bypass testing – registration › BYP-03 server rejects username with HTML characters 
+
+    Error: server accepted tampered payload {"username":"<b>evil</b>"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 400
+
+      38 |         registerPage.submit.click(),
+      39 |       ]);
+    > 40 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      41 |       await expect(registerPage.alert).toContainText('Please check your input');
+      42 |       const username = (patch.username as string) ?? u.username;
+      43 |       expect(await db.userByUsername(username)).toBeUndefined();
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:40:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-82ebb-ername-with-HTML-characters-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – registration › BYP-04 server rejects malformed email" classname="bypass.spec.ts" time="1.972">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-05 server rejects role outside the dropdown" classname="bypass.spec.ts" time="1.26">
+</testcase>
+<testcase name="Bypass testing – registration › BYP-06 self-registration must not grant the admin role" classname="bypass.spec.ts" time="2.303">
+<failure message="bypass.spec.ts:47:7 BYP-06 self-registration must not grant the admin role" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:47:7 › Bypass testing – registration › BYP-06 self-registration must not grant the admin role 
+
+    Error: anonymous visitor became an administrator
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "admin"
+
+      51 |     await page.waitForTimeout(1000);
+      52 |     const row = await db.userByUsername(u.username);
+    > 53 |     expect(row?.role ?? 'not created', 'anonymous visitor became an administrator').not.toBe('admin');
+         |                                                                                         ^
+      54 |   });
+      55 | });
+      56 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:53:89
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-re-81e99-st-not-grant-the-admin-role-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-07 server rejects blank (whitespace) first name" classname="bypass.spec.ts" time="2.071">
+<failure message="bypass.spec.ts:67:9 BYP-07 server rejects blank (whitespace) first name" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-07 server rejects blank (whitespace) first name 
+
+    Error: server accepted tampered payload {"first_name":"   "}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-6b8ab-blank-whitespace-first-name-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-08 server rejects date of birth in the future" classname="bypass.spec.ts" time="2.239">
+<failure message="bypass.spec.ts:67:9 BYP-08 server rejects date of birth in the future" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-08 server rejects date of birth in the future 
+
+    Error: server accepted tampered payload {"date_of_birth":"2099-01-01T00:00:00"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-4193a-date-of-birth-in-the-future-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-09 server rejects gender outside the dropdown" classname="bypass.spec.ts" time="2.131">
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-10 server rejects non-numeric phone number" classname="bypass.spec.ts" time="1.654">
+<failure message="bypass.spec.ts:67:9 BYP-10 server rejects non-numeric phone number" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:67:9 › Bypass testing – patient form › BYP-10 server rejects non-numeric phone number 
+
+    Error: server accepted tampered payload {"phone":"call me maybe"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      74 |         patientsPage.save.click(),
+      75 |       ]);
+    > 76 |       expect(resp.status(), `server accepted tampered payload ${JSON.stringify(patch)}`).toBe(422);
+         |                                                                                          ^
+      77 |       await expect(patientsPage.submitError).toBeVisible();
+      78 |       expect(await db.patientsOfDoctor(user.id)).toHaveLength(0);
+      79 |     });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:76:90
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-pa-2a1b7-ts-non-numeric-phone-number-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-11 server rejects first name longer than 50 chars" classname="bypass.spec.ts" time="2.071">
+</testcase>
+<testcase name="Bypass testing – patient form › BYP-12 injected doctor_id is ignored; owner comes from the token" classname="bypass.spec.ts" time="2.337">
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-13 cannot edit another doctor&apos;s patient by ID" classname="bypass.spec.ts" time="1.413">
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-14 cannot attach an analysis to another doctor&apos;s patient" classname="bypass.spec.ts" time="1.416">
+<failure message="bypass.spec.ts:108:7 BYP-14 cannot attach an analysis to another doctor&apos;s patient" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:108:7 › Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-14 cannot attach an analysis to another doctor's patient 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      114 |       data: { text: SAMPLE_DESCRIPTION, patient_id: theirs.patient_id },
+      115 |     });
+    > 116 |     expect(res.status()).toBe(404);
+          |                          ^
+      117 |     expect(await db.analysesOfPatient(theirs.id)).toHaveLength(0);
+      118 |   });
+      119 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:116:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-c3613-to-another-doctor-s-patient-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-15 analysis for a nonexistent patient returns 404, not a server error" classname="bypass.spec.ts" time="1.602">
+<failure message="bypass.spec.ts:120:7 BYP-15 analysis for a nonexistent patient returns 404, not a server error" type="FAILURE">
+<![CDATA[  [firefox] › bypass.spec.ts:120:7 › Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-15 analysis for a nonexistent patient returns 404, not a server error 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      124 |       data: { text: SAMPLE_DESCRIPTION, patient_id: 'P99999' },
+      125 |     });
+    > 126 |     expect(res.status()).toBe(404);
+          |                          ^
+      127 |   });
+      128 |
+      129 |   test('BYP-16 SQL-injection style username is handled safely', async ({ page, loginPage }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/bypass.spec.ts:126:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/bypass-Bypass-testing-–-UI-1209f-urns-404-not-a-server-error-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Bypass testing – UI-only scoping (direct requests with the browser session) › BYP-16 SQL-injection style username is handled safely" classname="bypass.spec.ts" time="1.565">
+</testcase>
+</testsuite>
+<testsuite name="cognitive-tests.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="15" failures="4" skipped="0" time="63.521" errors="0">
+<testcase name="Memory Recall test › MEM-01 full run scores immediate, counting and delayed recall" classname="cognitive-tests.spec.ts" time="2.255">
+</testcase>
+<testcase name="Memory Recall test › MEM-02 skipping every task shows &quot;Skipped&quot;" classname="cognitive-tests.spec.ts" time="1.784">
+</testcase>
+<testcase name="Memory Recall test › MEM-03 Redo clears a recorded answer" classname="cognitive-tests.spec.ts" time="1.931">
+</testcase>
+<testcase name="Memory Recall test › MEM-04 browser without speech support gets a clear message" classname="cognitive-tests.spec.ts" time="1.614">
+</testcase>
+<testcase name="Verbal Fluency test › VF-01 full run counts unique words per round and the total" classname="cognitive-tests.spec.ts" time="2.456">
+</testcase>
+<testcase name="Verbal Fluency test › VF-02 letter round only counts words that start with that letter" classname="cognitive-tests.spec.ts" time="11.975">
+<failure message="cognitive-tests.spec.ts:122:7 VF-02 letter round only counts words that start with that letter" type="FAILURE">
+<![CDATA[  [firefox] › cognitive-tests.spec.ts:122:7 › Verbal Fluency test › VF-02 letter round only counts words that start with that letter 
+
+    Error: words not starting with F were counted as valid
+
+    Timed out 10000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: getByText('Letter F', { exact: true }).locator('..').locator('div.text-lg')
+    Expected string: "2 words"
+    Received string: "4 words"
+    Call log:
+      - words not starting with F were counted as valid with timeout 10000ms
+      - waiting for getByText('Letter F', { exact: true }).locator('..').locator('div.text-lg')
+        14 × locator resolved to <div class="text-lg font-bold text-blue-600">4 words</div>
+           - unexpected value "4 words"
+
+
+      130 |     await vfRound(page, null);
+      131 |     await vfRound(page, null);
+    > 132 |     await expect(vfCount(page, 'Letter F'), 'words not starting with F were counted as valid').toHaveText('2 words');
+          |                                                                                                ^
+      133 |   });
+      134 |
+      135 |   test('VF-03 browser without speech support gets a clear message', async ({ authedPage: page }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:132:96
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Verbal-Flu-b3609-that-start-with-that-letter-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Verbal Fluency test › VF-03 browser without speech support gets a clear message" classname="cognitive-tests.spec.ts" time="2.12">
+</testcase>
+<testcase name="Trail Making test › TMT-01 completing Part A and Part B in order" classname="cognitive-tests.spec.ts" time="2.531">
+</testcase>
+<testcase name="Trail Making test › TMT-02 a wrong circle counts as an error" classname="cognitive-tests.spec.ts" time="2.018">
+</testcase>
+<testcase name="Trail Making test › TMT-03 clicking before pressing Start is refused" classname="cognitive-tests.spec.ts" time="1.485">
+</testcase>
+<testcase name="Stroop Color test › STR-01 all answers correct gives 100 % accuracy" classname="cognitive-tests.spec.ts" time="12.051">
+</testcase>
+<testcase name="Stroop Color test › STR-02 wrong answers are counted, including the very last trial" classname="cognitive-tests.spec.ts" time="21.247">
+<failure message="cognitive-tests.spec.ts:240:7 STR-02 wrong answers are counted, including the very last trial" type="FAILURE">
+<![CDATA[  [firefox] › cognitive-tests.spec.ts:240:7 › Stroop Color test › STR-02 wrong answers are counted, including the very last trial 
+
+    Error: Timed out 10000ms waiting for expect(locator).toHaveText(expected)
+
+    Locator: getByText('Incongruent Condition (Hard)', { exact: true }).locator('..').locator('div.flex').filter({ hasText: 'Errors' }).locator('span').last()
+    Expected string: "1"
+    Received string: "0"
+    Call log:
+      - expect.toHaveText with timeout 10000ms
+      - waiting for getByText('Incongruent Condition (Hard)', { exact: true }).locator('..').locator('div.flex').filter({ hasText: 'Errors' }).locator('span').last()
+        14 × locator resolved to <span class="font-semibold">0</span>
+           - unexpected value "0"
+
+
+      250 |     await expect(stroopStat(page, 'Congruent Condition (Easy)', 'Errors')).toHaveText('2');
+      251 |     await expect(stroopStat(page, 'Congruent Condition (Easy)', 'Accuracy')).toHaveText('90.0%');
+    > 252 |     await expect(stroopStat(page, 'Incongruent Condition (Hard)', 'Errors')).toHaveText('1');
+          |                                                                              ^
+      253 |     await expect(stroopStat(page, 'Incongruent Condition (Hard)', 'Accuracy')).toHaveText('95.0%');
+      254 |   });
+      255 | });
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:252:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/cognitive-tests-Stroop-Col-d54e0-cluding-the-very-last-trial-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-01 battery completes and the composite score matches its parts" classname="cognitive-tests.spec.ts" time="0.021">
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-02 Cookie Theft description contributes to the composite score" classname="cognitive-tests.spec.ts" time="0.013">
+<failure message="cognitive-tests.spec.ts:341:7 CMP-02 Cookie Theft description contributes to the composite score" type="FAILURE">
+<![CDATA[  [firefox] › cognitive-tests.spec.ts:341:7 › Complete Assessment Battery › CMP-02 Cookie Theft description contributes to the composite score 
+
+    Error: a full, detailed description scored 0 information units
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      341 |   test('CMP-02 Cookie Theft description contributes to the composite score', async () => {
+      342 |     const cookie = stored.individualScores.find((s: any) => s.testId === 'cookieTheft');
+    > 343 |     expect(cookie.rawScore, 'a full, detailed description scored 0 information units').toBeGreaterThan(0);
+          |                                                                                        ^
+      344 |   });
+      345 |
+      346 |   test('CMP-03 perfect memory recall is not rated below average', async () => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:343:88
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Complete-A-58df6-utes-to-the-composite-score-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Complete Assessment Battery › CMP-03 perfect memory recall is not rated below average" classname="cognitive-tests.spec.ts" time="0.02">
+<failure message="cognitive-tests.spec.ts:346:7 CMP-03 perfect memory recall is not rated below average" type="FAILURE">
+<![CDATA[  [firefox] › cognitive-tests.spec.ts:346:7 › Complete Assessment Battery › CMP-03 perfect memory recall is not rated below average 
+
+    Error: recalling all 10 words still produced a below-average z-score
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -0.8928571428571429
+
+      347 |     const memory = stored.individualScores.find((s: any) => s.testId === 'memory');
+      348 |     expect(memory.rawScore).toBe(10);
+    > 349 |     expect(memory.zScore, 'recalling all 10 words still produced a below-average z-score').toBeGreaterThanOrEqual(0);
+          |                                                                                            ^
+      350 |   });
+      351 | });
+      352 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/cognitive-tests.spec.ts:349:92
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/cognitive-tests-Complete-A-a87f0--is-not-rated-below-average-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="network.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="11" failures="2" skipped="0" time="35.94" errors="0">
+<testcase name="Network failures › NET-01 login while the API is unreachable" classname="network.spec.ts" time="1.678">
+</testcase>
+<testcase name="Network failures › NET-02 registration while the API is unreachable" classname="network.spec.ts" time="1.275">
+</testcase>
+<testcase name="Network failures › NET-03 patient list fails to load, then recovers with Retry" classname="network.spec.ts" time="1.395">
+</testcase>
+<testcase name="Network failures › NET-04 save fails on network error; retry creates exactly one record" classname="network.spec.ts" time="2.111">
+</testcase>
+<testcase name="Network failures › NET-05 server error (500) on save is reported" classname="network.spec.ts" time="1.797">
+</testcase>
+<testcase name="Network failures › NET-06 edit fails on network error; DB keeps old values" classname="network.spec.ts" time="1.718">
+</testcase>
+<testcase name="Network failures › NET-07 analysis (patient mode) fails cleanly on network error" classname="network.spec.ts" time="1.652">
+</testcase>
+<testcase name="Network failures › NET-08 analysis (demo mode) must not show fabricated results when offline" classname="network.spec.ts" time="13.257">
+<failure message="network.spec.ts:85:7 NET-08 analysis (demo mode) must not show fabricated results when offline" type="FAILURE">
+<![CDATA[  [firefox] › network.spec.ts:85:7 › Network failures › NET-08 analysis (demo mode) must not show fabricated results when offline 
+
+    Error: a risk level was shown although the analysis server was unreachable
+
+    Timed out 10000ms waiting for expect(locator).toHaveCount(expected)
+
+    Locator: getByTestId('result-risk-level')
+    Expected: 0
+    Received: 1
+    Call log:
+      - a risk level was shown although the analysis server was unreachable with timeout 10000ms
+      - waiting for getByTestId('result-risk-level')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      88 |     await cookieTheft.describeAndSubmit(SAMPLE_DESCRIPTION);
+      89 |     await page.waitForTimeout(1500);
+    > 90 |     await expect(cookieTheft.riskLevel, 'a risk level was shown although the analysis server was unreachable').toHaveCount(0);
+         |                                                                                                                ^
+      91 |   });
+      92 |
+      93 |   test('NET-09 offline browser: save fails, then succeeds back online', async ({ authedPage: page, context, patientsPage, user, db }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/network.spec.ts:90:112
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-310a8-icated-results-when-offline-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Network failures › NET-09 offline browser: save fails, then succeeds back online" classname="network.spec.ts" time="2.683">
+</testcase>
+<testcase name="Network failures › NET-10 slow network: Save is disabled while pending, so only one record is created" classname="network.spec.ts" time="5.569">
+</testcase>
+<testcase name="Network failures › NET-11 temporary 503 from /auth/me on reload does not silently log the user out" classname="network.spec.ts" time="2.805">
+<failure message="network.spec.ts:123:7 NET-11 temporary 503 from /auth/me on reload does not silently log the user out" type="FAILURE">
+<![CDATA[  [firefox] › network.spec.ts:123:7 › Network failures › NET-11 temporary 503 from /auth/me on reload does not silently log the user out 
+
+    Error: session was wiped because of a temporary server error
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      127 |     await page.waitForTimeout(1000);
+      128 |     const token = await page.evaluate(() => localStorage.getItem('authToken'));
+    > 129 |     expect(token, 'session was wiped because of a temporary server error').not.toBeNull();
+          |                                                                                ^
+      130 |   });
+      131 | });
+      132 |
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/network.spec.ts:129:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/network-Network-failures-N-4a027-t-silently-log-the-user-out-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="patients.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="9" failures="0" skipped="0" time="21.044" errors="0">
+<testcase name="Patient records (DB updates) › PAT-01 add a patient with required fields" classname="patients.spec.ts" time="2.594">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-02 add a patient with every field" classname="patients.spec.ts" time="2.075">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-03 edit a patient updates the DB" classname="patients.spec.ts" time="2.027">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-04 cancelling an edit changes nothing" classname="patients.spec.ts" time="1.716">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-05 clearing an optional field stores NULL" classname="patients.spec.ts" time="2.234">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-06 patients persist across logout and login" classname="patients.spec.ts" time="5.263">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-07 a doctor cannot see another doctor&apos;s patients" classname="patients.spec.ts" time="1.69">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-08 empty state for a new doctor" classname="patients.spec.ts" time="1.311">
+</testcase>
+<testcase name="Patient records (DB updates) › PAT-09 HTML in a name is rendered as text, not executed" classname="patients.spec.ts" time="2.134">
+</testcase>
+</testsuite>
+<testsuite name="session.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="17" failures="3" skipped="0" time="34.761" errors="0">
+<testcase name="Session-data testing › SES-01 no session → /dashboard redirects to login" classname="session.spec.ts" time="0.636">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /patients redirects to login" classname="session.spec.ts" time="0.708">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/memory redirects to login" classname="session.spec.ts" time="0.767">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/cookie-theft redirects to login" classname="session.spec.ts" time="0.67">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/verbal-fluency redirects to login" classname="session.spec.ts" time="0.636">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/trail-making redirects to login" classname="session.spec.ts" time="0.581">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/stroop-color redirects to login" classname="session.spec.ts" time="0.584">
+</testcase>
+<testcase name="Session-data testing › SES-01 no session → /assessment/comprehensive redirects to login" classname="session.spec.ts" time="0.565">
+</testcase>
+<testcase name="Session-data testing › SES-02 garbage token is rejected and storage is cleared" classname="session.spec.ts" time="1.39">
+</testcase>
+<testcase name="Session-data testing › SES-03 unsigned alg=none token for another user is rejected" classname="session.spec.ts" time="1.834">
+</testcase>
+<testcase name="Session-data testing › SES-04 token signed with the wrong secret is rejected" classname="session.spec.ts" time="1.464">
+</testcase>
+<testcase name="Session-data testing › SES-05 expired token is rejected" classname="session.spec.ts" time="1.494">
+</testcase>
+<testcase name="Session-data testing › SES-06 the secret published in the repo must not allow account takeover" classname="session.spec.ts" time="12.309">
+<failure message="session.spec.ts:59:7 SES-06 the secret published in the repo must not allow account takeover" type="FAILURE">
+<![CDATA[  [firefox] › session.spec.ts:59:7 › Session-data testing › SES-06 the secret published in the repo must not allow account takeover 
+
+    Error: forged token exposed the victim's patient records
+
+    Timed out 10000ms waiting for expect(locator).toHaveCount(expected)
+
+    Locator: getByText('Secret Record')
+    Expected: 0
+    Received: 1
+    Call log:
+      - forged token exposed the victim's patient records with timeout 10000ms
+      - waiting for getByText('Secret Record')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      65 |     await page.goto('/patients');
+      66 |     await page.waitForTimeout(1000);
+    > 67 |     await expect(page.getByText('Secret Record'), 'forged token exposed the victim\'s patient records').toHaveCount(0);
+         |                                                                                                         ^
+      68 |   });
+      69 |
+      70 |   test('SES-07 tampered userData is overridden by the server profile', async ({ page, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:67:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-3372e--not-allow-account-takeover-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-07 tampered userData is overridden by the server profile" classname="session.spec.ts" time="2.018">
+</testcase>
+<testcase name="Session-data testing › SES-08 logout in one tab ends the session in other tabs" classname="session.spec.ts" time="4.113">
+<failure message="session.spec.ts:79:7 SES-08 logout in one tab ends the session in other tabs" type="FAILURE">
+<![CDATA[  [firefox] › session.spec.ts:79:7 › Session-data testing › SES-08 logout in one tab ends the session in other tabs 
+
+    Error: record created after the user logged out
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 1
+    Received array:  [{"address": null, "created_at": 2026-11-30T09:58:14.449Z, "date_of_birth": 1950-01-01T00:00:00.000Z, "doctor_id": 460, "dominant_hand": "Right", "education_level": null, "email": null, "emergency_contact_name": null, "emergency_contact_phone": null, "first_name": "After", "gender": "Male", "id": 149, "is_active": true, "last_name": "Logout", "medical_history": null, "notes": null, "occupation": null, "patient_id": "P149", "phone": null, "updated_at": 2026-11-30T09:58:14.449Z}]
+
+      90 |     await tabB.addPatient({ first_name: 'After', last_name: 'Logout', date_of_birth: '1950-01-01', gender: 'Male' });
+      91 |     await tabA.waitForTimeout(1500);
+    > 92 |     expect(await db.patientsOfDoctor(user.id), 'record created after the user logged out').toHaveLength(0);
+         |                                                                                            ^
+      93 |   });
+      94 |
+      95 |   test('SES-09 token is rejected after logout (server-side revocation)', async ({ authedPage: page, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:92:92
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #4: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/video-1.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/test-failed-2.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/video-1.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-5f883-s-the-session-in-other-tabs-firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-09 token is rejected after logout (server-side revocation)" classname="session.spec.ts" time="2.337">
+<failure message="session.spec.ts:95:7 SES-09 token is rejected after logout (server-side revocation)" type="FAILURE">
+<![CDATA[  [firefox] › session.spec.ts:95:7 › Session-data testing › SES-09 token is rejected after logout (server-side revocation) 
+
+    Error: old token still works after logout
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+       98 |     await expect(page).toHaveURL(/\/login$/);
+       99 |     const res = await page.request.get(`${API_URL}/patients`, { headers: { Authorization: `Bearer ${user.token}` } });
+    > 100 |     expect(res.status(), 'old token still works after logout').toBe(401);
+          |                                                                ^
+      101 |   });
+      102 |
+      103 |   test('SES-10 swapping in another user\'s token switches identity and data', async ({ page, api, patientsPage, dashboard, user }) => {
+        at /home/ashok_ubun/studies_ubun/st/final_project/Dimentia_Classification/e2e/tests/session.spec.ts:100:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/host/artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/test-failed-1.png]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/video.webm]]
+
+[[ATTACHMENT|artifacts/session-Session-data-testi-abc9c-out-server-side-revocation--firefox/trace.zip]]
+]]>
+</system-out>
+</testcase>
+<testcase name="Session-data testing › SES-10 swapping in another user&apos;s token switches identity and data" classname="session.spec.ts" time="2.655">
+</testcase>
+</testsuite>
+<testsuite name="validation.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="13" failures="0" skipped="0" time="16.226" errors="0">
+<testcase name="Client-side form validation – Register/Login › VAL-01 register with all fields empty shows required errors and sends nothing" classname="validation.spec.ts" time="0.717">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-02 username length boundary (2 rejected, 3 accepted)" classname="validation.spec.ts" time="1.316">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-03 username with illegal characters" classname="validation.spec.ts" time="1.177">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-04 invalid email format" classname="validation.spec.ts" time="1.258">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-05 password length boundary (7 rejected, 8 accepted)" classname="validation.spec.ts" time="1.372">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-06 password without uppercase is rejected" classname="validation.spec.ts" time="1.2">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-07 password confirmation mismatch" classname="validation.spec.ts" time="1.269">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-08 login with empty fields sends nothing" classname="validation.spec.ts" time="0.688">
+</testcase>
+<testcase name="Client-side form validation – Register/Login › VAL-13 a field error clears when the user types" classname="validation.spec.ts" time="0.715">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-09 required patient fields" classname="validation.spec.ts" time="1.716">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-10 date of birth in the future" classname="validation.spec.ts" time="1.556">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-11 invalid email and phone" classname="validation.spec.ts" time="1.756">
+</testcase>
+<testcase name="Client-side form validation – Patient form › VAL-12 name input is limited to 50 characters" classname="validation.spec.ts" time="1.486">
+</testcase>
+</testsuite>
+<testsuite name="workflow.spec.ts" timestamp="2026-11-30T09:47:57.828Z" hostname="firefox" tests="2" failures="0" skipped="0" time="16.115" errors="0">
+<testcase name="End-to-end critical workflows › E2E-01 clinician lifecycle: register → patient → edit → assess → history → re-login" classname="workflow.spec.ts" time="12.1">
+</testcase>
+<testcase name="End-to-end critical workflows › E2E-02 two clinicians working at the same time stay isolated" classname="workflow.spec.ts" time="4.015">
+</testcase>
+</testsuite>
+</testsuites>

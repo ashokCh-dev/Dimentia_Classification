@@ -16,6 +16,7 @@ import { TrailMakingAssessment } from "./pages/TrailMakingAssessment";
 import { StroopColorAssessment } from "./pages/StroopColorAssessment";
 import ComprehensiveAssessment from "./pages/ComprehensiveAssessment";
 import NotFound from "./pages/NotFound";
+import Patients from "./pages/Patients";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Dashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/patients" 
+              element={
+                <ProtectedRoute>
+                  <Patients />
                 </ProtectedRoute>
               } 
             />
