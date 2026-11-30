@@ -39,7 +39,7 @@ CogniCare is a comprehensive web-based platform for early detection of cognitive
 - **Memory Recall Test** - Evaluates short-term and long-term memory with word list exercises
 - **Verbal Fluency Assessment** - Tests language abilities and cognitive flexibility 
 - **Trail Making Test** - Assesses visual attention and executive function
-- **Stroop Color Test** - Measures cognitive inhibition and processing speed
+- **Stroop Color Test** - Measures cognitive inhibition and processing speed.
 - **Cookie Theft Picture Description** - Analyzes language and scene description capabilities
 
 ### AI-Powered Analysis
