@@ -23,6 +23,8 @@ export default defineConfig({
   ],
   use: {
     baseURL: BASE_URL,
+    // For live demos: SLOWMO=500 npx playwright test ... --headed  (milliseconds between actions)
+    launchOptions: { slowMo: Number(process.env.SLOWMO ?? 0) },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
