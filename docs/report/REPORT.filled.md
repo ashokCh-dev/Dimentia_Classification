@@ -9,7 +9,7 @@
 | ROLL_NO_1 | NAME_1 |
 | ROLL_NO_2 | NAME_2 |
 
-**Repository:** https://github.com/ashokCh-dev/Dimentia_Classification/tree/e2e-testing
+**Repository:** https://github.com/ashokCh-dev/Dimentia_Classification
 
 </div>
 
@@ -254,7 +254,7 @@ Environment: Ubuntu 24.04 (WSL2), Node 24, Python 3.11, PostgreSQL 16, Playwrigh
 
 ## 8. Repository, installation and running the tests
 
-**Repository:** https://github.com/ashokCh-dev/Dimentia_Classification/tree/e2e-testing — contains the application (`frontend/`, `backend/`), the Playwright tests (`e2e/tests/`, page objects in `e2e/pages/`, helpers in `e2e/support/`), the Postman collection (`backend/tests/CogniCare_API.postman_collection.json`), the test plan and bug reports (`docs/`), and `TESTING.md` with full instructions.
+**Repository:** https://github.com/ashokCh-dev/Dimentia_Classification — contains the application (`frontend/`, `backend/`), the Playwright tests (`e2e/tests/`, page objects in `e2e/pages/`, helpers in `e2e/support/`), the Postman collection (`backend/tests/CogniCare_API.postman_collection.json`), the test plan and bug reports (`docs/`), and `TESTING.md` with full instructions.
 
 ```bash
 # install (Python 3.11, Node 18+, Docker)

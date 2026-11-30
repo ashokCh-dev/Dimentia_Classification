@@ -4,7 +4,7 @@
     "NAME_1": "NAME_1",
     "ROLL_NO_2": "ROLL_NO_2",
     "NAME_2": "NAME_2",
-    "REPO_LINK": "https://github.com/ashokCh-dev/Dimentia_Classification/tree/e2e-testing",
+    "REPO_LINK": "https://github.com/ashokCh-dev/Dimentia_Classification",
     "SUMMARY_SENTENCE": "We automated **104 UI test cases** in Playwright and ran each on **Chromium, Firefox and WebKit** (312 runs), plus **36 API requests (68 checks)** in Postman/Newman. **83 of 104 UI tests pass on every browser (79.8 %)** and **65 of 68 API checks pass (95.6 %)**. All failures are real bugs in the application: we report **20 bugs**, including two critical security problems (anyone can log in as any doctor; anyone can register as administrator)."
   },
   "evidence": [
