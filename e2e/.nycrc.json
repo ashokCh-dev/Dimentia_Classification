@@ -1,0 +1,7 @@
+{
+  "cwd": "../frontend",
+  "temp-dir": "../e2e/.nyc_output",
+  "report-dir": "../e2e/coverage",
+  "reporter": ["html", "text-summary", "json-summary", "text"],
+  "exclude-after-remap": false
+}

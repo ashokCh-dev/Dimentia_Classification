@@ -1,0 +1,25 @@
+{
+  "name": "cognicare-e2e",
+  "version": "1.0.0",
+  "description": "Playwright end-to-end tests for CogniCare",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "report": "playwright show-report",
+    "coverage": "rm -rf .nyc_output coverage && COVERAGE=true playwright test --project=chromium; nyc report",
+    "test:api": "newman run ../backend/tests/CogniCare_API.postman_collection.json --reporters cli,json,junit --reporter-json-export test-results/newman.json --reporter-junit-export test-results/newman-junit.xml"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "newman": "^6.2.1",
+    "nyc": "^17.1.0",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,4 +1,4 @@
-import { Brain, Clock, Mic, Zap, TrendingUp, User, LogOut, Settings } from "lucide-react";
+import { Brain, Clock, Mic, Zap, TrendingUp, User, LogOut, Settings, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -122,9 +122,14 @@ export const Dashboard = () => {
               <h1 className="text-xl font-bold text-foreground">CogniCare</h1>
             </div>
             
+            <div className="flex items-center gap-3">
+            <Button variant="outline" onClick={() => navigate("/patients")} data-testid="nav-patients">
+              <Users className="w-4 h-4 mr-2" />
+              Patients
+            </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full" data-testid="user-menu">
                   <Avatar className="h-8 w-8">
                     <AvatarFallback className="bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm">
                       {user?.full_name ? getUserInitials(user.full_name) : 'U'}
@@ -149,12 +154,13 @@ export const Dashboard = () => {
                   <Settings className="mr-2 h-4 w-4" />
                   <span>Settings</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleLogout}>
+                <DropdownMenuItem onClick={handleLogout} data-testid="logout">
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </div>
           </div>
         </div>
       </div>
@@ -167,7 +173,7 @@ export const Dashboard = () => {
               <div className="flex flex-col lg:flex-row items-center gap-6">
                 <MayaAvatar size="xl" />
                 <div className="flex-1 text-center lg:text-left">
-                  <h1 className="text-3xl font-bold text-foreground mb-2">
+                  <h1 className="text-3xl font-bold text-foreground mb-2" data-testid="welcome-heading">
                     Welcome back, {user?.full_name?.split(' ')[0] || 'Doctor'}!
                   </h1>
                   <p className="text-lg text-muted-foreground mb-4">
