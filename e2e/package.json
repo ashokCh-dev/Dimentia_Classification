@@ -9,7 +9,9 @@
     "test:webkit": "playwright test --project=webkit",
     "report": "playwright show-report",
     "coverage": "rm -rf .nyc_output coverage && COVERAGE=true playwright test --project=chromium; nyc report",
-    "test:api": "newman run ../backend/tests/CogniCare_API.postman_collection.json --reporters cli,json,junit --reporter-json-export test-results/newman.json --reporter-junit-export test-results/newman-junit.xml"
+    "test:api": "newman run ../backend/tests/CogniCare_API.postman_collection.json --reporters cli,json,junit --reporter-json-export test-results/newman.json --reporter-junit-export test-results/newman-junit.xml",
+    "test:sessions": "playwright test --project=api",
+    "record:sessions": "node user-sessions/record.mjs"
   },
   "author": "",
   "license": "ISC",

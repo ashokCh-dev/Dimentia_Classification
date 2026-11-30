@@ -38,6 +38,8 @@ All commands are run from the `e2e/` folder.
 | All UI tests, WebKit (Safari engine, runs in Docker) | `../scripts/test-webkit-docker.sh` |
 | One file / one test | `npx playwright test tests/patients.spec.ts` / `npx playwright test -g "PAT-03"` |
 | Watch the browser while testing | add `--headed` (or `--ui` for Playwright's UI mode) |
+| User-session replay tests (no browser) | `npm run test:sessions` |
+| Record new user sessions (scripted, or `--manual` to click yourself) | `npm run record:sessions` |
 | API tests (Postman collection via Newman) | `npm run test:api` |
 | Code coverage | start the frontend with `VITE_COVERAGE=true`, then `npm run coverage` |
 | Open the last HTML report | `npx playwright show-report playwright-report/local` |
@@ -52,9 +54,11 @@ e2e/
     db.ts                  reads PostgreSQL to check that data was really saved
     fixtures.ts            gives each test a fresh logged-in user + page objects
     fakeSpeech.ts          fake microphone/speech recognition for voice tests
+    sessionReplay.ts       replays recorded user sessions against the server
     jwt.ts                 builds tokens for the session-tampering tests
   pages/                   page objects (Login, Register, Dashboard, Patients, CookieTheft)
   tests/                   the test files (one per area, IDs match docs/TEST_PLAN.md)
+  user-sessions/           recorded user sessions (JSON) and the recorder record.mjs
   api/build_collection.py  generates the Postman collection
 backend/tests/CogniCare_API.postman_collection.json
 docs/TEST_PLAN.md          every test case with expected results

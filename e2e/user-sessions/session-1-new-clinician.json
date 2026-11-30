@@ -1,0 +1,336 @@
+{
+  "name": "session-1-new-clinician",
+  "description": "A new doctor registers, adds and edits a patient, runs Cookie Theft and checks the history",
+  "recordedAt": "2026-11-30T17:33:14.582Z",
+  "steps": [
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "auth": false,
+      "contentType": "application/json",
+      "body": "{\"username\":\"recmx3jqtnq\",\"email\":\"recmx3jqtnq@example.com\",\"full_name\":\"Session Recorder\",\"password\":\"Passw0rd!\",\"role\":\"doctor\"}",
+      "status": 201,
+      "response": {
+        "username": "recmx3jqtnq",
+        "email": "recmx3jqtnq@example.com",
+        "full_name": "Session Recorder",
+        "role": "doctor",
+        "id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:10.399874",
+        "updated_at": "2026-11-30T17:33:10.399876"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/token",
+      "auth": false,
+      "contentType": "multipart/form-data; boundary=----WebKitFormBoundaryykBbH8mLiS7rdAc4",
+      "body": "------WebKitFormBoundaryykBbH8mLiS7rdAc4\r\nContent-Disposition: form-data; name=\"username\"\r\n\r\nrecmx3jqtnq\r\n------WebKitFormBoundaryykBbH8mLiS7rdAc4\r\nContent-Disposition: form-data; name=\"password\"\r\n\r\nPassw0rd!\r\n------WebKitFormBoundaryykBbH8mLiS7rdAc4--\r\n",
+      "status": 200,
+      "response": {
+        "access_token": "<redacted>",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "username": "recmx3jqtnq",
+        "email": "recmx3jqtnq@example.com",
+        "full_name": "Session Recorder",
+        "role": "doctor",
+        "id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:10.399874",
+        "updated_at": "2026-11-30T17:33:10.399876"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "username": "recmx3jqtnq",
+        "email": "recmx3jqtnq@example.com",
+        "full_name": "Session Recorder",
+        "role": "doctor",
+        "id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:10.399874",
+        "updated_at": "2026-11-30T17:33:10.399876"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": []
+    },
+    {
+      "method": "POST",
+      "path": "/patients",
+      "auth": true,
+      "contentType": "application/json",
+      "body": "{\"first_name\":\"Lakshmi\",\"last_name\":\"Rao\",\"date_of_birth\":\"1948-05-12T00:00:00\",\"gender\":\"Female\",\"phone\":null,\"email\":null,\"education_level\":null,\"medical_history\":null,\"notes\":null}",
+      "status": 201,
+      "response": {
+        "first_name": "Lakshmi",
+        "last_name": "Rao",
+        "date_of_birth": "1948-05-12T00:00:00",
+        "gender": "Female",
+        "phone": null,
+        "email": null,
+        "address": null,
+        "emergency_contact_name": null,
+        "emergency_contact_phone": null,
+        "medical_history": null,
+        "education_level": null,
+        "occupation": null,
+        "dominant_hand": "Right",
+        "notes": null,
+        "id": 249,
+        "patient_id": "P249",
+        "doctor_id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:12.682306",
+        "updated_at": "2026-11-30T17:33:12.682308"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "first_name": "Lakshmi",
+          "last_name": "Rao",
+          "date_of_birth": "1948-05-12T00:00:00",
+          "gender": "Female",
+          "phone": null,
+          "email": null,
+          "address": null,
+          "emergency_contact_name": null,
+          "emergency_contact_phone": null,
+          "medical_history": null,
+          "education_level": null,
+          "occupation": null,
+          "dominant_hand": "Right",
+          "notes": null,
+          "id": 249,
+          "patient_id": "P249",
+          "doctor_id": 709,
+          "is_active": true,
+          "created_at": "2026-11-30T17:33:12.682306",
+          "updated_at": "2026-11-30T17:33:12.682308"
+        }
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/patients/P249",
+      "auth": true,
+      "contentType": "application/json",
+      "body": "{\"first_name\":\"Lakshmi\",\"last_name\":\"Rao-Menon\",\"date_of_birth\":\"1948-05-12T00:00:00\",\"gender\":\"Female\",\"phone\":null,\"email\":null,\"education_level\":null,\"medical_history\":null,\"notes\":null}",
+      "status": 200,
+      "response": {
+        "first_name": "Lakshmi",
+        "last_name": "Rao-Menon",
+        "date_of_birth": "1948-05-12T00:00:00",
+        "gender": "Female",
+        "phone": null,
+        "email": null,
+        "address": null,
+        "emergency_contact_name": null,
+        "emergency_contact_phone": null,
+        "medical_history": null,
+        "education_level": null,
+        "occupation": null,
+        "dominant_hand": "Right",
+        "notes": null,
+        "id": 249,
+        "patient_id": "P249",
+        "doctor_id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:12.682306",
+        "updated_at": "2026-11-30T17:33:13.148784"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "first_name": "Lakshmi",
+          "last_name": "Rao-Menon",
+          "date_of_birth": "1948-05-12T00:00:00",
+          "gender": "Female",
+          "phone": null,
+          "email": null,
+          "address": null,
+          "emergency_contact_name": null,
+          "emergency_contact_phone": null,
+          "medical_history": null,
+          "education_level": null,
+          "occupation": null,
+          "dominant_hand": "Right",
+          "notes": null,
+          "id": 249,
+          "patient_id": "P249",
+          "doctor_id": 709,
+          "is_active": true,
+          "created_at": "2026-11-30T17:33:12.682306",
+          "updated_at": "2026-11-30T17:33:13.148784"
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/nlp/analyze",
+      "auth": true,
+      "contentType": "application/json",
+      "body": "{\"text\":\"The boy is standing on a stool that is tipping over while he takes cookies from the jar. His sister is reaching up for a cookie. The mother is drying dishes and the sink is overflowing onto the floor.\",\"patient_id\":\"P249\",\"assessment_id\":null}",
+      "status": 200,
+      "response": {
+        "analysis_id": "NLP034",
+        "prediction": 1,
+        "confidence": 0.8268981011631783,
+        "control_probability": 0.8268981011631783,
+        "alzheimer_probability": 0.17310189883682298,
+        "risk_level": "High",
+        "clinical_interpretation": "The linguistic analysis suggests patterns consistent with cognitive decline associated with Alzheimer's disease.\n            \n            Key findings:\n            • Model confidence: 82.7%\n            • Alzheimer's probability: 17.3%\n            • Control probability: 82.7%\n            • Risk assessment: High\n            \n            Clinical considerations:\n            - Speech patterns show characteristics commonly observed in early-stage dementia\n            - Reduced semantic fluency and syntactic complexity may be present\n            - Consider comprehensive neuropsychological evaluation\n            - Monitor for changes in language production over time\n            \n            Note: This analysis is a screening tool and should not replace comprehensive clinical assessment.",
+        "linguistic_features": {
+          "word_count": 39,
+          "sentence_count": 3,
+          "avg_words_per_sentence": 13,
+          "lexical_diversity": 0.769,
+          "pos_distribution": {
+            "DET": 7,
+            "NOUN": 10,
+            "AUX": 5,
+            "VERB": 6,
+            "ADP": 6,
+            "PRON": 3,
+            "SCONJ": 1,
+            "CCONJ": 1
+          }
+        },
+        "processing_time_ms": 29
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "username": "recmx3jqtnq",
+        "email": "recmx3jqtnq@example.com",
+        "full_name": "Session Recorder",
+        "role": "doctor",
+        "id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:10.399874",
+        "updated_at": "2026-11-30T17:33:10.399876"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/patients",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "first_name": "Lakshmi",
+          "last_name": "Rao-Menon",
+          "date_of_birth": "1948-05-12T00:00:00",
+          "gender": "Female",
+          "phone": null,
+          "email": null,
+          "address": null,
+          "emergency_contact_name": null,
+          "emergency_contact_phone": null,
+          "medical_history": null,
+          "education_level": null,
+          "occupation": null,
+          "dominant_hand": "Right",
+          "notes": null,
+          "id": 249,
+          "patient_id": "P249",
+          "doctor_id": 709,
+          "is_active": true,
+          "created_at": "2026-11-30T17:33:12.682306",
+          "updated_at": "2026-11-30T17:33:13.148784"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/nlp/analyses/P249",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": [
+        {
+          "original_text": "The boy is standing on a stool that is tipping over while he takes cookies from the jar. His sister is reaching up for a cookie. The mother is drying dishes and the sink is overflowing onto the floor.",
+          "prediction": 1,
+          "confidence_score": 0.8268981011631783,
+          "control_probability": 0.8268981011631783,
+          "alzheimer_probability": 0.17310189883682298,
+          "risk_level": "High",
+          "clinical_notes": "The linguistic analysis suggests patterns consistent with cognitive decline associated with Alzheimer's disease.\n            \n            Key findings:\n            • Model confidence: 82.7%\n            • Alzheimer's probability: 17.3%\n            • Control probability: 82.7%\n            • Risk assessment: High\n            \n            Clinical considerations:\n            - Speech patterns show characteristics commonly observed in early-stage dementia\n            - Reduced semantic fluency and syntactic complexity may be present\n            - Consider comprehensive neuropsychological evaluation\n            - Monitor for changes in language production over time\n            \n            Note: This analysis is a screening tool and should not replace comprehensive clinical assessment.",
+          "id": 34,
+          "analysis_id": "NLP034",
+          "patient_id": 249,
+          "assessment_id": null,
+          "preprocessed_text": "The determiner boy noun is auxiliary standing verb on adposition a determiner stool noun that pronoun is auxiliary tipping verb over adposition while Sconjunction he pronoun takes verb cookies noun from adposition the determiner jar noun . punctuation His pronoun sister noun is auxiliary reaching verb up adposition for adposition a determiner cookie noun . punctuation The determiner mother noun is auxiliary drying verb dishes noun and Cconjunction the determiner sink noun is auxiliary overflowing verb onto adposition the determiner floor noun . punctuation",
+          "word_count": 39,
+          "sentence_count": 3,
+          "processing_time_ms": 29,
+          "created_at": "2026-11-30T17:33:13.481285"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/auth/me",
+      "auth": true,
+      "contentType": null,
+      "body": null,
+      "status": 200,
+      "response": {
+        "username": "recmx3jqtnq",
+        "email": "recmx3jqtnq@example.com",
+        "full_name": "Session Recorder",
+        "role": "doctor",
+        "id": 709,
+        "is_active": true,
+        "created_at": "2026-11-30T17:33:10.399874",
+        "updated_at": "2026-11-30T17:33:10.399876"
+      }
+    }
+  ]
+}

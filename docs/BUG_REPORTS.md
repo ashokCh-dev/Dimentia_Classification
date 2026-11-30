@@ -17,7 +17,7 @@ Evidence (screenshots, videos, traces) is saved by Playwright under `e2e/test-re
 | BUG-02 | Anyone can register as an Administrator | Critical | BYP-06 |
 | BUG-03 | Server does not check password strength or username characters | Major | BYP-02, BYP-03 |
 | BUG-04 | Server saves invalid patient data (blank name, future birth date, junk phone) | Major | BYP-07, BYP-08, BYP-10 |
-| BUG-05 | Speech analysis gives "500 server error" instead of "404 not found" | Major | BYP-14, BYP-15, API-23 |
+| BUG-05 | Speech analysis gives "500 server error" instead of "404 not found" | Major | BYP-14, BYP-15, API-23, USR-07 |
 | BUG-06 | "Wrong password" message is never shown | Major | AUTH-05, AUTH-06 |
 | BUG-07 | App jumps back to the Dashboard 1.5 s after login | Major | AUTH-10 |
 | BUG-08 | Fake analysis results are shown when the server is down | Major | NET-08 |
@@ -33,11 +33,12 @@ Evidence (screenshots, videos, traces) is saved by Playwright under `e2e/test-re
 | BUG-18 | Memory and Verbal Fluency cannot be used in Firefox or Safari | Minor (compatibility) | Manual audit, MEM-04, VF-03 |
 | BUG-19 | "Settings" menu item does nothing; dashboard numbers are fixed; typo on battery page | Trivial | Manual audit |
 | BUG-20 | `requirements.txt` cannot be read by pip (wrong file encoding) | Minor | Setup |
+| BUG-21 | A NUL character in a text field crashes the server | Major | BYP-21, USR-08 |
 
 ---
 
 ### BUG-01: Secret key in the repository lets anyone log in as any user
-- **Severity:** Critical. **Found by:** SES-06 (session-data testing).
+- **Severity:** Critical. **Found by:** SES-06 (session tampering).
 - **Steps:**
   1. Doctor A registers and adds a patient "Secret Record".
   2. An attacker who has never logged in takes `SECRET_KEY` from `backend/.env` in the public GitHub repo.
@@ -70,7 +71,7 @@ Evidence (screenshots, videos, traces) is saved by Playwright under `e2e/test-re
 - **Cause:** `schemas.py:67–71` has no "not blank", "not in the future" or phone-format rules. These checks exist only in the browser.
 
 ### BUG-05: Speech analysis gives "500 server error" instead of "404 not found"
-- **Severity:** Major. **Found by:** BYP-14, BYP-15 and Postman API-23.
+- **Severity:** Major. **Found by:** BYP-14, BYP-15, Postman API-23, and user-session replay USR-07 (analysis request sent before the patient was created).
 - **Steps:** `POST /nlp/analyze` with a valid token and `patient_id: "P99999"` (or another doctor's patient).
 - **Expected:** `404 Patient not found`.
 - **Actual:** `500 {"detail":"Error processing text: "}`. The message is misleading, and the server logs it as a crash.
@@ -178,3 +179,12 @@ Evidence (screenshots, videos, traces) is saved by Playwright under `e2e/test-re
 - **Expected:** packages install.
 - **Actual:** pip fails, because the file was saved as UTF-16 with Windows line endings.
 - **Fix applied for testing:** converted the file to UTF-8. Also, the pinned versions need Python 3.11, not 3.13.
+
+### BUG-21: A NUL character in a text field crashes the server
+- **Severity:** Major. **Found by:** BYP-21 (bypass testing with the course's security rule "control character: NIL") and USR-08 (a recorded user session replayed with the same value).
+- **Steps:** on the Patients page, fill the form with valid data, then change the request so that `first_name` is `"a\u0000b"` (contains the NUL character). Or send the same JSON directly to `POST /patients`.
+- **Expected:** 422 (rejected) or the value stored safely.
+- **Actual:** 500 Internal Server Error. The crash reply has no CORS headers, so the browser blocks it and the app shows a misleading "Network error: unable to reach the server".
+- **Cause:** PostgreSQL does not allow NUL characters in text (`ValueError: A string literal cannot contain NUL (0x00) characters` in the backend log). The schemas in `schemas.py` do not reject them and the error is not caught.
+- **Fix:** reject control characters in the Pydantic schemas, or strip them before saving.
+

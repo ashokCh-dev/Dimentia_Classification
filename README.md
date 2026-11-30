@@ -8,8 +8,9 @@ End-to-end functional testing of this application with **Playwright** (Chromium,
 |---|---|
 | Installation and how to run the app and the tests | [TESTING.md](TESTING.md) |
 | Test plan and all test cases (IDs, steps, expected results) | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) |
-| Bug reports (20 bugs) | [docs/BUG_REPORTS.md](docs/BUG_REPORTS.md) |
+| Bug reports (21 bugs) | [docs/BUG_REPORTS.md](docs/BUG_REPORTS.md) |
 | Playwright tests | [e2e/tests/](e2e/tests/) (page objects in [e2e/pages/](e2e/pages/), helpers in [e2e/support/](e2e/support/)) |
+| Recorded user sessions (user-session based testing) | [e2e/user-sessions/](e2e/user-sessions/) |
 | Postman collection | [backend/tests/CogniCare_API.postman_collection.json](backend/tests/CogniCare_API.postman_collection.json) |
 
 

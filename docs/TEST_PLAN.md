@@ -25,21 +25,26 @@
 | Level | Tool | What it checks |
 |-------|------|----------------|
 | E2E UI workflows | Playwright 1.49 (TypeScript) | Real browser flows; each DB-changing step is checked by querying PostgreSQL directly with the `pg` driver |
-| Client-side negative tests | Playwright (`page.route`, `page.request`, `context.setOffline`, `localStorage` manipulation) | Bypass testing, session-data testing, network-failure injection |
+| Client-side negative tests | Playwright (`page.route`, `page.request`, `context.setOffline`, `localStorage` manipulation) | Bypass testing, session tampering (unauthorized access), network-failure injection, operational transitions |
+| User-session based testing | Recorded browser sessions replayed with Playwright's `APIRequestContext` | Replies match the recorded ones; mutated sessions are refused or handled |
 | API | Postman collection run with Newman | Status codes, schemas and auth on every endpoint |
 | Cross-browser | Playwright projects: Chromium, Firefox, WebKit (WebKit runs in the official Playwright Docker image) | Same suite on 3 engines |
 | Code coverage | Istanbul (`vite-plugin-istanbul`) + `nyc` | How much of the frontend source the E2E suite executes |
 
-### 2.1 Client-side testing technique
-The project requires one client-side technique. This plan applies both.
+### 2.1 Client-side testing techniques
+The project asks for one client-side technique (bypass or session-data based). Following the course slides, we applied both: **bypass testing** and **user-session based testing** (inputs generated from recorded user-session data).
 
 **Bypass testing** (Offutt et al.): a web app must not rely on client-side checks, because a user can always go around the browser. For each client-side rule (HTML attribute, JS validator, dropdown or hidden option), the test sends a request that breaks the rule and records what happens. It is implemented two ways:
 1. **Request tampering in the browser.** Fill the form with valid data so client checks pass, then use `page.route()` to rewrite the outgoing request body with invalid values.
 2. **Direct requests using the browser session.** Take the JWT from `localStorage` and send the crafted request with `page.request`.
 
-Each test observes three things: the HTTP status, the message the UI shows, and **whether the database changed**. The expected result is that the server rejects the input (400/422) and the DB is unchanged.
+Each test observes three things: the HTTP status, the message the UI shows, and **whether the database changed**. The expected result is that the server rejects the input (400/422) and the DB is unchanged. The values follow the course's rule lists: values outside dropdowns and radio choices, strings longer than allowed, hidden/hard-coded fields, values the JavaScript flags as errors, a changed transfer mode (GET/DELETE), and the security characters (empty string, quotes, comma, `&`, `<` `>`, `../`, leading `/` or `.`, newline, NUL, characters 254 and 255).
 
-**Session-data testing:** the app keeps its session in `localStorage` (`authToken`, `userData`) and in an axios default header. These tests delete, corrupt, forge, expire and replay that data. They check that protected pages and APIs refuse access, and that the UI trusts the server over the client-side copy.
+The server's responses are grouped with the course categories: **valid response** (rejected with a message, or the input is ignored or stored safely), **fault and failure** (server error), and **exposure** (invalid input accepted and stored).
+
+**User-session based testing:** real browser sessions were recorded with `e2e/user-sessions/record.mjs` (every request and the server's reply): a new doctor (register, add and edit a patient, Cookie Theft, history), the same doctor returning, and a second doctor who mistypes the password. `e2e/tests/user-session-replay.spec.ts` replays them against the server, mapping the values that change between runs (usernames, patient IDs, tokens). Sessions are replayed unchanged, in sequence, interleaved with another user's session, and mutated (another user's token, no token, requests out of order, invalid values). The oracle is that replayed replies match the recorded ones and the database is correct.
+
+**Session tampering (unauthorized access):** the app keeps its login in `localStorage` (`authToken`, `userData`) and in an axios default header. These tests delete, corrupt, forge, expire and reuse that data. They check that protected pages and APIs refuse access, and that the UI trusts the server over the client-side copy.
 
 **Network-failure injection:**
 - `route.abort()` simulates a connection being refused or reset;
@@ -61,7 +66,7 @@ The app must show a clear error, must not show fabricated data, must not corrupt
 ## 3. Test case catalogue
 
 Priority: **H** = critical workflow or security, **M** = important, **L** = cosmetic or minor.
-Technique: **FN** = functional, **BV** = boundary value, **EP** = equivalence partition, **BYP** = bypass, **SES** = session-data, **NET** = network-failure.
+Technique: **FN** = functional, **BV** = boundary value, **EP** = equivalence partition, **BYP** = bypass, **SES** = session tampering, **OPT** = operational transition, **USR** = user-session replay, **NET** = network-failure.
 
 ### 3.1 Authentication (AUTH) – `tests/auth.spec.ts`
 | ID | Title | Tech | Pri | Steps | Expected result |
@@ -144,8 +149,15 @@ The UI form is filled with valid data; `page.route` then rewrites the request (o
 | BYP-14 | Analysis only for own patient | `POST /nlp/analyze` with another doctor's patient_id | H | 404; no row |
 | BYP-15 | Analysis for a nonexistent patient | `patient_id: "P999"` | M | 404 (not 500) |
 | BYP-16 | Login input | username `' OR '1'='1` | H | 401; no server error |
+| BYP-17 | Security rule: empty string | `first_name: ""` | M | 422, or stored unchanged; never 500 |
+| BYP-18 | Security rule: quotes, comma, ampersand | `O'Brien, "Jr" & Sons` | M | 422, or stored unchanged; never 500 |
+| BYP-19 | Security rule: directory path, leading slash | `../../etc/passwd` | M | 422, or stored unchanged; never 500 |
+| BYP-20 | Security rule: newline control character | `line1\nline2` | M | 422, or stored unchanged; never 500 |
+| BYP-21 | Security rule: NUL control character | `a\u0000b` | M | 422, or stored unchanged; never 500 |
+| BYP-22 | Security rule: high-bit characters | characters 254, 255 | L | 422, or stored unchanged; never 500 |
+| BYP-23 | Transfer mode | `GET /auth/register`, `DELETE` and `POST /patients/{id}` | M | 405; data unchanged |
 
-### 3.7 Session-data testing (SES) – `tests/session.spec.ts`
+### 3.7 Session tampering / unauthorized access (SES) – `tests/session.spec.ts`
 | ID | Manipulation | Pri | Expected result |
 |----|--------------|-----|-----------------|
 | SES-01 | No token: open each protected route (/dashboard, /patients, 6 × /assessment/*) | H | Redirected to /login every time |
@@ -173,6 +185,29 @@ The UI form is filled with valid data; `page.route` then rewrites the request (o
 | NET-09 | Browser offline (`setOffline`) on the Patients page → Add | H | Error shown; after going back online, Save works |
 | NET-10 | `POST /patients` delayed 3 s; Save clicked twice | M | Button disabled ("Saving…"); exactly 1 DB row |
 | NET-11 | `/auth/me` returns 503 on reload | M | User is not silently logged out on a temporary server error (or a clear message is shown) |
+
+### 3.8b Operational transitions (OPT) – `tests/navigation.spec.ts`
+| ID | Transition | Pri | Expected result |
+|----|------------|-----|-----------------|
+| OPT-01 | Back button after logout | H | Stays on /login; no patient data visible |
+| OPT-02 | Refresh after adding a patient | M | Still exactly 1 patient (UI and DB) |
+| OPT-03 | Back and Forward after saving | M | No resubmission; exactly 1 patient |
+| OPT-04 | Edited URL to a page that does not exist | L | 404 page with a link back home |
+| OPT-05 | Edited URL with another doctor's patient ID on Cookie Theft | H | Error shown; no analysis saved |
+
+### 3.8c User-session based testing (USR) – `tests/user-session-replay.spec.ts`
+Runs once (Playwright project `api`), because it replays HTTP requests and does not use a browser.
+
+| ID | Replay | Pri | Expected result |
+|----|--------|-----|-----------------|
+| USR-01 | Session 1 unchanged | H | Same status codes as recorded; 1 patient (edited name) and 1 analysis in the DB |
+| USR-02 | Sessions 1 then 2 (doctor returns) | H | Same status codes; phone number updated |
+| USR-03 | Session 3 (includes a failed login) | M | Same status codes, including the 401 |
+| USR-04 | Sessions 1 and 3 interleaved | H | Same status codes; each doctor sees only their own patient |
+| USR-05 | Mutation: session 2 with another doctor's token | H | 404 for every patient request; data unchanged |
+| USR-06 | Mutation: session 1 without the token | H | 401 for every protected request; nothing saved |
+| USR-07 | Mutation: analysis sent before the patient exists | M | 404 |
+| USR-08 | Mutation: NUL character in the recorded patient form | M | 422 or stored safely; never 500 |
 
 ### 3.9 Cognitive tests and the battery (MEM, VF, TMT, STR, CMP) – `tests/cognitive-tests.spec.ts`
 Speech input is replaced by a **test double** (`support/fakeSpeech.ts`): a fake `SpeechRecognition` class injected with `addInitScript`, whose "speech" comes from the test. This makes the voice-only tests deterministic and lets them run in Firefox/WebKit. The 1.5 s pauses in Stroop are skipped with Playwright's fake clock (`page.clock`).

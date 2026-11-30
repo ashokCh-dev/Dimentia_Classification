@@ -30,8 +30,10 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, testIgnore: /user-session-replay/ },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testIgnore: /user-session-replay/ },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testIgnore: /user-session-replay/ },
+    // User-session replay sends HTTP requests directly (no browser), so it runs once, not per browser.
+    { name: 'api', testMatch: /user-session-replay/ },
   ],
 });

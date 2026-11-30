@@ -1,5 +1,5 @@
 /**
- * Session-data testing: the SPA keeps its session in localStorage (authToken, userData) and an axios
+ * Session tampering (unauthorized access): the SPA keeps its session in localStorage (authToken, userData) and an axios
  * default header. These tests delete, corrupt, forge, expire and replay that data.
  */
 import { test, expect, seedSession } from '../support/fixtures';
@@ -17,7 +17,7 @@ const protectedRoutes = [
   '/assessment/trail-making', '/assessment/stroop-color', '/assessment/comprehensive',
 ];
 
-test.describe('Session-data testing', () => {
+test.describe('Session tampering (unauthorized access)', () => {
   for (const route of protectedRoutes) {
     test(`SES-01 no session → ${route} redirects to login`, async ({ page }) => {
       await page.goto(route);

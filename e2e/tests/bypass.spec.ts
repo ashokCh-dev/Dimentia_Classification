@@ -137,3 +137,56 @@ test.describe('Bypass testing – UI-only scoping (direct requests with the brow
     await expect.poll(() => page.evaluate(() => localStorage.getItem('authToken')).catch(() => 'pending')).toBeNull();
   });
 });
+
+/**
+ * Security violation rules from the course slides ("Example security violation rules"):
+ * each value is injected into the patient form after the client-side checks have passed.
+ * A valid server response is either a clear rejection (422) or storing the value exactly as sent.
+ * A 500 error is a "fault and failure".
+ */
+test.describe('Bypass testing – security characters (course rule list)', () => {
+  const valid = { first_name: 'Valid', last_name: 'Patient', date_of_birth: '1950-01-01', gender: 'Male' as const };
+  const cases: Array<[string, string, string]> = [
+    ['BYP-17', 'empty string', ''],
+    ['BYP-18', 'quotes, comma and ampersand', `O'Brien, "Jr" & Sons`],
+    ['BYP-19', 'directory path and leading slash', '../../etc/passwd'],
+    ['BYP-20', 'newline control character', 'line1\nline2'],
+    ['BYP-21', 'NUL control character', 'a\u0000b'],
+    ['BYP-22', 'high-bit characters (254, 255)', 'þÿ'],
+  ];
+  for (const [id, title, value] of cases) {
+    test(`${id} server handles ${title} without an error`, async ({ authedPage: page, patientsPage, user, db }) => {
+      await patientsPage.goto();
+      await tamperJson(page, '**/patients', 'POST', { first_name: value });
+      await patientsPage.addButton.click();
+      await patientsPage.fillForm(valid);
+      const isCreate = (url: string, method: string) => url.endsWith('/patients') && method === 'POST';
+      // A crashed request (500 without CORS headers) is reported by the browser as a failed request.
+      const outcome = Promise.race([
+        page.waitForResponse((r) => isCreate(r.url(), r.request().method())).then((r) => r.status()),
+        page.waitForEvent('requestfailed', (r) => isCreate(r.url(), r.method())).then(() => 'server crashed (browser saw a network error)'),
+      ]);
+      await patientsPage.save.click();
+      const status = await outcome;
+      expect([201, 422], `server answered ${status} for ${JSON.stringify(value)}`).toContain(status);
+      const rows = await db.patientsOfDoctor(user.id);
+      if (status === 201) {
+        expect(rows).toHaveLength(1);
+        expect(rows[0].first_name, 'value was changed when stored').toBe(value);
+      } else {
+        await expect(patientsPage.submitError).toBeVisible();
+        expect(rows).toHaveLength(0);
+      }
+    });
+  }
+
+  test('BYP-23 changing the transfer mode (GET or DELETE instead of POST/PUT) is refused', async ({ authedPage: page, api, user, db }) => {
+    const p = await api.createPatient(user.token, { first_name: 'Keep', last_name: 'Me' });
+    const token = await page.evaluate(() => localStorage.getItem('authToken'));
+    const auth = { Authorization: `Bearer ${token}` };
+    expect((await page.request.get(`${API_URL}/auth/register`)).status()).toBe(405);
+    expect((await page.request.delete(`${API_URL}/patients/${p.patient_id}`, { headers: auth })).status()).toBe(405);
+    expect((await page.request.post(`${API_URL}/patients/${p.patient_id}`, { headers: auth, data: {} })).status()).toBe(405);
+    expect((await db.patientByCode(p.patient_id)).first_name).toBe('Keep');
+  });
+});
