@@ -5,3 +5,11 @@ __pycache__/
 *.pyc
 frontend/dist/
 docs/report/report.html
+# local-only files (report tooling, demo notes, run outputs)
+docs/report/
+docs/results/
+docs/DEMO.md
+e2e/scripts/
+e2e/coverage-summary.txt
+backend/dementia_detection.db
+*Zone.Identifier

@@ -1,5 +1,18 @@
 # CogniCare - Dementia Detection & Cognitive Assessment Platform
 
+## Software Testing (CSE731 Final Project)
+
+End-to-end functional testing of this application with **Playwright** (Chromium, Firefox, WebKit) and **Postman/Newman**.
+
+| What | Where |
+|---|---|
+| Installation and how to run the app and the tests | [TESTING.md](TESTING.md) |
+| Test plan and all test cases (IDs, steps, expected results) | [docs/TEST_PLAN.md](docs/TEST_PLAN.md) |
+| Bug reports (20 bugs) | [docs/BUG_REPORTS.md](docs/BUG_REPORTS.md) |
+| Playwright tests | [e2e/tests/](e2e/tests/) (page objects in [e2e/pages/](e2e/pages/), helpers in [e2e/support/](e2e/support/)) |
+| Postman collection | [backend/tests/CogniCare_API.postman_collection.json](backend/tests/CogniCare_API.postman_collection.json) |
+
+
 ##  Live Demo & Media
 
 ###  Application Screenshots
@@ -241,79 +254,8 @@ DATABASE_URL=postgresql://username:password@localhost/dbname
 
 ## API Testing with Postman
 
-### Quick Setup
+The Postman collection is `backend/tests/CogniCare_API.postman_collection.json` (36 requests, 68 checks). Import it in Postman, or run it from the command line with Newman: `cd e2e && npm run test:api`. See [TESTING.md](TESTING.md).
 
-1. **Download Postman**
-   - Visit: https://www.postman.com/downloads/
-   - Install and open Postman
-
-2. **Import Test Collection**
-   - In Postman, click **Import** button
-   - Select `backend/tests/CogniCare_Tests.postman_collection.json`
-
-3. **Import Environment** 
-   - Click **Environments** tab → **Import**
-   - Select `backend/tests/CogniCare_Local.postman_environment.json`
-   - Select "CogniCare Local" from environment dropdown (top-right)
-
-### Running Tests
-
-**Make sure your backend is running first:**
-```bash
-cd backend
-python start.py
-```
-
-**Then in Postman:**
-
-#### Run All Tests (Recommended)
-# In Postman:
-# 1. Import both files from src/backend/tests/
-# 2. Select "CogniCare Local" environment
-# 3. Click "Run" on collection
-
-Expected result: **4/4 tests passed**
-
-#### Run Individual Tests
-Click each test in sequence:
-1. **Health Check** - Verify API is running
-2. **Register User** - Create test user account
-3. **Login** - Get JWT token (auto-saved to environment)
-4. **NLP Demo - Alzheimer's Detection** - Test ML/NLP prediction
-
-### Test Coverage
-
-| Test | Endpoint | What It Tests |
-|------|----------|---------------|
-| 1. Health Check | `GET /` | API is running |
-| 2. Register User | `POST /auth/register` | User creation |
-| 3. Login | `POST /auth/token` | JWT authentication |
-| 4. NLP Demo | `POST /nlp/demo` | **ML/NLP Alzheimer's detection** |
-
-### What Gets Tested
-
- **API Health** - Server connectivity  
- **Authentication** - User registration and JWT tokens  
- **ML/NLP Models** - Dementia detection analysis  
- **Linguistic Features** - Text processing and analysis  
- **Risk Assessment** - Clinical interpretation  
-
-### Troubleshooting
-
-**Tests failing?**
-- Ensure backend is running: `python start.py`
-- Check it's on port 8000: http://localhost:8000
-- Verify ML models are in `backend/model_files/`
-
-**Register test failing?**
-- If you already registered this user, change email in Test 2
-- Or delete database and restart: `python init_db.py demo`
-
-**First time running?**
-- Run tests in order (1 → 2 → 3 → 4)
-- Test 3 auto-saves auth token for future use
-
----
 ##  API Endpoints
 
 ### Authentication
